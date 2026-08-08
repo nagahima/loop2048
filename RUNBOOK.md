@@ -12,20 +12,19 @@
 - Claude Code
 - このフォルダ一式
 
-### 0-2. 置き場所を作る
+### 0-2. リポジトリをクローンする
 
 ```bash
-mkdir -p ~/work && cd ~/work
-unzip kuroko-loop.zip
-cd kuroko-loop
+git clone https://github.com/nagahima/loop2048.git
+cd loop2048
+git checkout claude/loop-engineering-handoff-0z5i9d
 ```
 
-### 0-3. Gitで管理を始める（重要）
+### 0-3. リポジトリが正しくセットアップされていることを確認
 
 ```bash
-git init
-git add -A
-git commit -m "L0: 装置一式・ベースライン確定"
+git log --oneline -1   # → コミットが見えればOK
+git status             # → clean ならOK
 ```
 
 **なぜ必要か**：ループが暴走してファイルを壊しても、ここに戻せます。
@@ -84,7 +83,7 @@ node bench.js 200 0.10
 ### 2-2. Claude Code を起動して、こう伝える
 
 ```bash
-cd ~/work/kuroko-loop
+cd loop2048
 claude
 ```
 
