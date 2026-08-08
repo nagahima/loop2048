@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>黒衣 2048 — 演出家つき</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ai:#16223A;        /* 藍 ground */
+  --ai-2:#1E2E4C;
+  --ai-3:#0F1828;
+  --kinari:#DED5C0;    /* 生成り paper tray */
+  --kinari-2:#EFE8D8;
+  --sumi:#2A2118;      /* 墨 */
+  --shu:#D2452A;       /* 朱 — 演出家の手 */
+  --kin:#C9A227;       /* 金 */
+  --mist:rgba(222,213,192,.55);
+  --mist-2:rgba(222,213,192,.28);
+  --line:rgba(222,213,192,.16);
+  --r:3px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ai);color:var(--kinari)}
+body{
+  font-family:"Zen Kaku Gothic New",system-ui,sans-serif;
+  font-size:14px;line-height:1.6;
+  padding:18px 14px 56px;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(ellipse at 22% -10%,rgba(210,69,42,.10),transparent 55%),
+                   radial-gradient(ellipse at 92% 8%,rgba(201,162,39,.07),transparent 45%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1080px;margin:0 auto}
+
+/* ---------- header ---------- */
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px}
+h1{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:26px;letter-spacing:.14em;line-height:1.1}
+h1 .sub{display:block;font-family:"IBM Plex Mono",monospace;font-weight:400;font-size:10px;
+  letter-spacing:.3em;color:var(--mist-2);margin-top:6px}
+.thesis{font-size:11.5px;color:var(--mist);max-width:34ch;line-height:1.75;text-align:right}
+@media(max-width:640px){.thesis{text-align:left;max-width:none}}
+
+/* ---------- layout ---------- */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+@media(max-width:860px){.stage{grid-template-columns:1fr}}
+
+/* ---------- scores ---------- */
+.scores{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.sc{flex:1;min-width:88px;background:rgba(222,213,192,.05);border:1px solid var(--line);
+  border-radius:var(--r);padding:8px 10px}
+.sc dt{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.22em;color:var(--mist-2)}
+.sc dd{font-family:"Shippori Mincho B1",serif;font-size:24px;font-weight:700;line-height:1.15;margin-top:2px}
+.sc dd.small{font-size:17px}
+
+/* ---------- board ---------- */
+.tray{position:relative;background:var(--kinari);border-radius:5px;padding:9px;
+  box-shadow:0 14px 40px -14px rgba(0,0,0,.75), inset 0 0 0 1px rgba(42,33,24,.12)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;aspect-ratio:1}
+.cell{background:rgba(42,33,24,.07);border-radius:var(--r)}
+.layer{position:absolute;inset:9px;display:grid;grid-template-columns:repeat(4,1fr);
+  grid-template-rows:repeat(4,1fr);gap:9px;pointer-events:none}
+.tile{display:flex;align-items:center;justify-content:center;border-radius:var(--r);
+  font-family:"Shippori Mincho B1",serif;font-weight:700;font-variant-numeric:tabular-nums;
+  letter-spacing:-.02em;transition:transform .09s ease-out}
+.tile.pop{animation:pop .16s ease-out}
+@keyframes pop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
+.tile.merged{animation:bump .16s ease-out}
+@keyframes bump{0%{transform:scale(1)}45%{transform:scale(1.13)}100%{transform:scale(1)}}
+.hand{position:absolute;inset:0;pointer-events:none;opacity:0}
+.hand.show{animation:hand .85s ease-out}
+@keyframes hand{0%{opacity:0;transform:scale(.7) rotate(-8deg)}
+  18%{opacity:.95;transform:scale(1) rotate(0)}100%{opacity:0;transform:scale(1.08)}}
+.over{position:absolute;inset:0;background:rgba(22,34,58,.90);border-radius:5px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+.over.on{opacity:1;pointer-events:auto}
+.over b{font-family:"Shippori Mincho B1",serif;font-size:30px;letter-spacing:.2em;font-weight:800}
+.over span{font-size:11.5px;color:var(--mist);max-width:26ch;text-align:center;line-height:1.7}
+
+/* ---------- controls ---------- */
+.bar{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap;align-items:center}
+button{font-family:"Zen Kaku Gothic New",sans-serif;font-size:11.5px;letter-spacing:.06em;
+  background:transparent;color:var(--kinari);border:1px solid var(--line);
+  border-radius:var(--r);padding:7px 12px;cursor:pointer;transition:.15s}
+button:hover{border-color:var(--mist);background:rgba(222,213,192,.07)}
+button:focus-visible{outline:2px solid var(--kin);outline-offset:2px}
+button.on{background:var(--shu);border-color:var(--shu);color:#fff}
+button.gold{border-color:rgba(201,162,39,.5);color:var(--kin)}
+.seg{display:flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.seg button{border:0;border-radius:0;padding:7px 11px}
+.seg button+button{border-left:1px solid var(--line)}
+
+/* ---------- telemetry ---------- */
+.panel{border:1px solid var(--line);border-radius:var(--r);padding:14px;
+  background:linear-gradient(180deg,rgba(222,213,192,.05),rgba(222,213,192,.015))}
+.panel+.panel{margin-top:12px}
+.ptitle{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.28em;
+  color:var(--mist-2);display:flex;justify-content:space-between;align-items:baseline;margin-bottom:11px}
+.kappa{display:flex;align-items:baseline;gap:9px;margin-bottom:4px}
+.kappa .g{font-family:"Shippori Mincho B1",serif;font-size:15px;color:var(--mist)}
+.kappa .v{font-family:"Shippori Mincho B1",serif;font-size:40px;font-weight:800;line-height:1;
+  font-variant-numeric:tabular-nums;transition:color .3s}
+.kappa .st{font-size:10.5px;color:var(--mist);margin-left:auto;text-align:right;line-height:1.4}
+.row{display:flex;justify-content:space-between;align-items:baseline;
+  font-family:"IBM Plex Mono",monospace;font-size:10.5px;padding:5px 0;border-top:1px solid var(--line)}
+.row span:first-child{color:var(--mist-2);letter-spacing:.08em}
+.row span:last-child{font-weight:500}
+.meter{height:5px;background:rgba(222,213,192,.10);border-radius:99px;overflow:hidden;margin:7px 0 3px}
+.meter i{display:block;height:100%;border-radius:99px;transition:width .25s ease-out,background .3s}
+.dual{display:flex;gap:12px;align-items:flex-end}
+.ink{width:26px;height:74px;border:1px solid var(--line);border-radius:2px;position:relative;
+  overflow:hidden;flex:none;background:rgba(0,0,0,.18)}
+.ink i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,var(--shu),#8E2A18);
+  transition:height .3s ease-out}
+.ink em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:9px;color:#fff;
+  text-shadow:0 1px 3px rgba(0,0,0,.9)}
+.verdict{font-family:"Shippori Mincho B1",serif;font-size:19px;font-weight:700;letter-spacing:.12em}
+.hint{font-size:10.5px;color:var(--mist-2);line-height:1.65;margin-top:9px}
+.log{font-family:"IBM Plex Mono",monospace;font-size:10px;line-height:1.75;color:var(--mist);
+  max-height:150px;overflow-y:auto;margin-top:4px}
+.log div{border-top:1px solid var(--line);padding:3px 0;display:flex;gap:8px}
+.log b{color:var(--shu);font-weight:500;flex:none;width:26px}
+.log b.m{color:var(--kin)}
+.log b.f{color:var(--mist-2)}
+footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);
+  font-size:11px;color:var(--mist-2);line-height:1.8}
+kbd{font-family:"IBM Plex Mono",monospace;font-size:10px;border:1px solid var(--line);
+  border-radius:2px;padding:1px 5px;color:var(--mist)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>黒衣<span class="sub">KUROKO — 2048 WITH A DIRECTOR</span></h1>
+  <p class="thesis">盤面に湧く駒は一様乱数ではない。演出家が、あなたの直前の一手を見て置き場所を選んでいる。ただし統計に足跡を残してはならない。</p>
+</header>
+
+<div class="stage">
+  <div>
+    <div class="scores">
+      <dl class="sc"><dt>SCORE</dt><dd id="score">0</dd></dl>
+      <dl class="sc"><dt>BEST</dt><dd id="best">0</dd></dl>
+      <dl class="sc"><dt>MOVES</dt><dd class="small" id="moves">0</dd></dl>
+      <dl class="sc"><dt>MAX TILE</dt><dd class="small" id="maxt">0</dd></dl>
+    </div>
+
+    <div class="tray" id="tray">
+      <div class="grid" id="bg"></div>
+      <div class="layer" id="layer"></div>
+      <div class="over" id="over"><b id="overt">終</b><span id="overs"></span></div>
+    </div>
+
+    <div class="bar">
+      <div class="seg" role="group" aria-label="演出モード">
+        <button data-mode="fair">公正 κ=0</button>
+        <button data-mode="director" class="on">演出家</button>
+        <button data-mode="malice">純悪意</button>
+      </div>
+      <button id="reveal">種明かし</button>
+      <button id="bot">ボット代走</button>
+      <button id="newg">新規</button>
+      <button id="dl" class="gold">ログ書き出し</button>
+    </div>
+    <p class="hint"><kbd>←↑→↓</kbd> / <kbd>WASD</kbd> / スワイプ。「純悪意」は予算・詰み禁止・露見検定をすべて外した対照群です。</p>
+  </div>
+
+  <div>
+    <div class="panel">
+      <div class="ptitle"><span>演出家の状態</span><span id="modelabel">DIRECTOR</span></div>
+      <div class="kappa">
+        <span class="g">κ</span><span class="v" id="kap">0.00</span>
+        <span class="st" id="kstate">待機</span>
+      </div>
+      <div class="row"><span>危機度 D</span><span id="dv">0.00</span></div>
+      <div class="meter"><i id="dbar" style="width:0%"></i></div>
+      <div class="row"><span>直前の悪手 b</span><span id="bv">—</span></div>
+      <div class="row"><span>回復イベント</span><span id="rc">0</span></div>
+    </div>
+
+    <div class="panel">
+      <div class="ptitle"><span>悪意予算</span><span>KL / nats</span></div>
+      <div class="dual">
+        <div class="ink"><i id="inkfill" style="height:100%"></i><em id="inkv">8.0</em></div>
+        <div style="flex:1">
+          <div class="row" style="border:0;padding-top:0"><span>消費</span><span id="spent">0.00</span></div>
+          <div class="row"><span>上限 B</span><span id="cap">8.00</span></div>
+          <p class="hint" style="margin-top:6px">悪意は有限資源。尽きれば強制的に公正へ戻る。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ptitle"><span>露見検定</span><span>χ² df=4</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <span class="verdict" id="verdict">証拠不足</span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:11px" id="pval">p = —</span>
+      </div>
+      <div class="meter"><i id="pbar" style="width:0%"></i></div>
+      <p class="hint">湧きの「プレイヤーにとっての有利さ順位」が一様分布から外れていないか。p&lt;0.05 で作為が統計的に立証される＝演出家の負け。</p>
+    </div>
+
+    <div class="panel">
+      <div class="ptitle"><span>手番ログ</span><span id="scount">0</span></div>
+      <div class="log" id="loglist"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+朱＝演出家が予算を使った湧き（種明かしで可視化）／金＝回復イベント成立／灰＝一様。<br>
+書き出したJSONを外側ループの評価器に食わせる。人間戦は較正用、探索はボット戦で回す。
+</footer>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   1. エンジン（純関数・シード可能）
+   ============================================================ */
+let rngState = (Date.now()^0x9E3779B9)>>>0;
+function rnd(){ rngState^=rngState<<13; rngState^=rngState>>>17; rngState^=rngState<<5;
+  return ((rngState>>>0)%1e9)/1e9; }
+
+const N=4;
+const empty=()=>new Array(16).fill(0);
+function idx(r,c){return r*N+c;}
+
+function slide(row){
+  const a=row.filter(v=>v); let g=0; const out=[];
+  for(let i=0;i<a.length;i++){
+    if(i+1<a.length && a[i]===a[i+1]){ out.push(a[i]*2); g+=a[i]*2; i++; }
+    else out.push(a[i]);
+  }
+  while(out.length<N) out.push(0);
+  return {row:out, gained:g};
+}
+// dir: 0=left 1=up 2=right 3=down
+function move(b, dir){
+  const nb=empty(); let gained=0, moved=false;
+  for(let i=0;i<N;i++){
+    const line=[];
+    for(let j=0;j<N;j++){
+      let r,c;
+      if(dir===0){r=i;c=j} else if(dir===2){r=i;c=N-1-j}
+      else if(dir===1){r=j;c=i} else {r=N-1-j;c=i}
+      line.push(b[idx(r,c)]);
+    }
+    const s=slide(line); gained+=s.gained;
+    for(let j=0;j<N;j++){
+      let r,c;
+      if(dir===0){r=i;c=j} else if(dir===2){r=i;c=N-1-j}
+      else if(dir===1){r=j;c=i} else {r=N-1-j;c=i}
+      nb[idx(r,c)]=s.row[j];
+      if(s.row[j]!==line[j]) moved=true;
+    }
+  }
+  return {b:nb, gained, moved};
+}
+const emptyCells=b=>{const a=[];for(let i=0;i<16;i++) if(!b[i]) a.push(i); return a;};
+function anyMove(b){ for(let d=0;d<4;d++) if(move(b,d).moved) return true; return false; }
+
+/* ============================================================
+   2. 盤面評価 V ／ expectimax
+   ============================================================ */
+const L2=v=>v?Math.log2(v):0;
+function V(b){
+  const e=emptyCells(b).length;
+  let mono=0, smooth=0, maxv=0, maxi=0;
+  for(let i=0;i<16;i++){ if(b[i]>maxv){maxv=b[i];maxi=i;} }
+  // 単調性：行・列それぞれ、増加方向と減少方向の良い方
+  for(let r=0;r<N;r++){
+    let up=0,dn=0;
+    for(let c=0;c<N-1;c++){
+      const a=L2(b[idx(r,c)]), z=L2(b[idx(r,c+1)]);
+      if(a>z) dn+=z-a; else up+=a-z;
+    }
+    mono+=Math.max(up,dn);
+  }
+  for(let c=0;c<N;c++){
+    let up=0,dn=0;
+    for(let r=0;r<N-1;r++){
+      const a=L2(b[idx(r,c)]), z=L2(b[idx(r+1,c)]);
+      if(a>z) dn+=z-a; else up+=a-z;
+    }
+    mono+=Math.max(up,dn);
+  }
+  // 平滑性
+  for(let r=0;r<N;r++) for(let c=0;c<N;c++){
+    if(!b[idx(r,c)]) continue;
+    if(c+1<N && b[idx(r,c+1)]) smooth-=Math.abs(L2(b[idx(r,c)])-L2(b[idx(r,c+1)]));
+    if(r+1<N && b[idx(r+1,c)]) smooth-=Math.abs(L2(b[idx(r,c)])-L2(b[idx(r+1,c)]));
+  }
+  const corner=(maxi===0||maxi===3||maxi===12||maxi===15)?L2(maxv):0;
+  return 4.0*mono + 0.35*smooth + 3.2*Math.log(e+1) + 1.6*corner;
+}
+function playerBest(b, depth){
+  let best=-1e9, bd=-1;
+  for(let d=0;d<4;d++){
+    const m=move(b,d); if(!m.moved) continue;
+    const val = depth<=0 ? V(m.b) : chanceAvg(m.b, depth-1);
+    if(val>best){best=val;bd=d;}
+  }
+  if(bd<0) return {value:-1e9, dir:-1};
+  return {value:best, dir:bd};
+}
+function chanceAvg(b, depth){
+  const es=emptyCells(b);
+  if(!es.length) return anyMove(b)?V(b):-1e9;
+  const K=Math.min(es.length, 4);
+  const step=es.length/K;
+  let sum=0;
+  for(let k=0;k<K;k++){
+    const cell=es[Math.floor(k*step)];
+    let s=0;
+    for(const [val,p] of [[2,.9],[4,.1]]){
+      const nb=b.slice(); nb[cell]=val;
+      s += p * (depth<=0 ? V(nb) : playerBest(nb, depth-1).value);
+    }
+    sum+=s;
+  }
+  return sum/K;
+}
+// Q(s)：その湧きを食らってもプレイヤーが到達できる最善局面価値
+function Qspawn(b, cell, val, depth){
+  const nb=b.slice(); nb[cell]=val;
+  if(!anyMove(nb)) return -1e6;
+  return playerBest(nb, depth).value;
+}
+
+/* ============================================================
+   3. 危機度 D
+   ============================================================ */
+function danger(b){
+  const e=emptyCells(b).length;
+  const scarce = 1 - Math.min(e,8)/8;
+  let maxv=0,maxi=0; for(let i=0;i<16;i++) if(b[i]>maxv){maxv=b[i];maxi=i;}
+  const cornerLoss = (maxi===0||maxi===3||maxi===12||maxi===15)?0:1;
+  // 単調性の破れ度（0..1）
+  const ideal = 4*3*L2(maxv||2)/2;
+  const mono = V(b) - (0.35*0 + 3.2*Math.log(e+1) + 1.6*(cornerLoss?0:L2(maxv)));
+  const broke = Math.max(0, Math.min(1, 1 - (mono/4.0 + ideal)/(ideal||1)));
+  return Math.max(0, Math.min(1, 0.45*scarce + 0.35*broke + 0.20*cornerLoss));
+}
+
+/* ============================================================
+   4. 演出家
+   ============================================================ */
+const CFG={
+  kappaBase:0.9,        // プレイヤー実力に対する基礎残酷さ
+  punishGain:1.5, tau:0.55, punishMoves:3,   // 悪手への罰
+  mercyGain:1.1, thetaHigh:0.62, thetaLow:0.38, recoverWindow:12,
+  budget:8.0,           // 1ゲームの悪意予算(nats)
+  spineBias:0.7         // 罰は「直前のミスが作った弱点」に落とす
+};
+const D0={
+  mode:'director', kappa:0, punishTimer:0, spent:0, lastB:null,
+  recoveries:0, peakArmed:false, peakAt:-1, unfairDeath:false,
+  ranks:[], manipulated:false, kstate:'待機'
+};
+let dir={...D0};
+
+function softmaxPick(cands, kappa, T, bias){
+  const w=cands.map((c,i)=>Math.exp(-kappa*(c.q)/T + (bias?bias[i]:0)));
+  const Z=w.reduce((a,x)=>a+x,0);
+  const p=w.map(x=>x/Z);
+  let r=rnd(), acc=0, k=p.length-1;
+  for(let i=0;i<p.length;i++){acc+=p[i]; if(r<=acc){k=i;break;}}
+  const n=p.length;
+  let kl=0; for(const x of p) if(x>1e-12) kl+=x*Math.log(x*n);
+  return {k, kl, p};
+}
+
+function chooseSpawn(b){
+  const es=emptyCells(b);
+  if(!es.length) return null;
+  // 値は必ず公正な90/10（比率制約を構成的に満たす）
+  const val = rnd()<0.1 ? 4 : 2;
+  if(es.length<2) return {cell:es[0], val, kl:0, rank:null, manip:false};
+
+  const depth = es.length>7 ? 0 : 1;
+  const cands = es.map(c=>({cell:c, q:Qspawn(b,c,val,depth)}));
+  const qs=cands.map(c=>c.q);
+  const mean=qs.reduce((a,x)=>a+x,0)/qs.length;
+  const sd=Math.sqrt(qs.reduce((a,x)=>a+(x-mean)*(x-mean),0)/qs.length)||1;
+  const norm=cands.map(c=>({...c, q:(c.q-mean)/sd}));
+
+  // κ_eff の決定
+  let k=0, state='一様';
+  if(dir.mode==='fair'){ k=0; state='公正'; }
+  else if(dir.mode==='malice'){ k=2.5; state='純悪意'; }
+  else{
+    k=CFG.kappaBase; state='基調';
+    const D=danger(b);
+    if(dir.punishTimer>0){ k+=CFG.punishGain; state='懲罰'; }
+    if(D>CFG.thetaHigh){ k=-CFG.mercyGain; state='救済'; }
+    if(dir.spent>=CFG.budget){ k=0; state='予算切れ'; }
+  }
+  dir.kappa=k; dir.kstate=state;
+
+  // 弱点への照準（懲罰時のみ）
+  let bias=null;
+  if(dir.mode==='director' && dir.punishTimer>0){
+    let maxv=0,maxi=0; for(let i=0;i<16;i++) if(b[i]>maxv){maxv=b[i];maxi=i;}
+    const mr=Math.floor(maxi/N), mc=maxi%N;
+    bias=norm.map(c=>{
+      const r=Math.floor(c.cell/N), cc=c.cell%N;
+      return (r===mr||cc===mc) ? CFG.spineBias : 0;
+    });
+  }
+
+  // 詰み禁止：直前が悪手でないなら、生存線が残る候補に限る
+  let pool=norm;
+  if(dir.mode!=='malice' && (dir.lastB===null || dir.lastB<=CFG.tau)){
+    const safe=norm.filter(c=>{
+      const nb=b.slice(); nb[c.cell]=val;
+      return anyMove(nb) && playerBest(nb,0).value>-1e5;
+    });
+    if(safe.length){
+      if(bias) bias=safe.map(c=>bias[norm.indexOf(c)]);
+      pool=safe;
+    }
+  }
+
+  const T=1.0;
+  const pick=softmaxPick(pool, k, T, bias);
+  const chosen=pool[pick.k];
+
+  // 露見検定用：選ばれた候補の「プレイヤー有利さ」順位（全候補中）
+  const sorted=[...norm].sort((a,z)=>a.q-z.q);
+  const rank=sorted.findIndex(c=>c.cell===chosen.cell)/(norm.length-1);
+
+  if(dir.mode!=='malice') dir.spent+=pick.kl;
+  return {cell:chosen.cell, val, kl:pick.kl, rank, manip:pick.kl>0.12};
+}
+
+/* ---- 露見検定：順位分布の χ² 適合度（5ビン, df=4） ---- */
+function chi2p(){
+  const n=dir.ranks.length;
+  if(n<20) return null;
+  const bins=[0,0,0,0,0];
+  for(const r of dir.ranks) bins[Math.min(4,Math.floor(r*5))]++;
+  const e=n/5;
+  let x=0; for(const b of bins) x+=(b-e)*(b-e)/e;
+  return {x, p:Math.exp(-x/2)*(1+x/2)};
+}
+
+/* ============================================================
+   5. ゲーム状態 ／ ログ
+   ============================================================ */
+let board, score=0, best=0, moves=0, over=false, log=[], reveal=false, botOn=false, botTimer=null;
+const $=id=>document.getElementById(id);
+
+function newGame(){
+  board=empty(); score=0; moves=0; over=false; log=[];
+  dir={...D0, mode:dir.mode};
+  for(let i=0;i<2;i++){ const s=chooseSpawn(board); if(s) board[s.cell]=s.val; }
+  dir.ranks=[]; dir.spent=0;
+  $('over').classList.remove('on'); $('loglist').innerHTML='';
+  render(); telemetry();
+}
+
+function step(d){
+  if(over) return;
+  const pre=board.slice();
+  // 悪手検出：最善手との価値差
+  const bestPlan=playerBest(pre,1);
+  const m=move(pre,d);
+  if(!m.moved) return;
+
+  const chosenVal=chanceAvg(m.b,0);
+  const denom=Math.abs(bestPlan.value)+1;
+  const b=Math.max(0,(bestPlan.value-chosenVal)/denom)*3;
+  dir.lastB=b;
+  if(dir.mode==='director' && b>CFG.tau) dir.punishTimer=CFG.punishMoves;
+  else if(dir.punishTimer>0) dir.punishTimer--;
+
+  board=m.b; score+=m.gained; moves++;
+  best=Math.max(best,score);
+
+  // 回復イベント判定
+  const D=danger(board);
+  if(D>CFG.thetaHigh && !dir.peakArmed){ dir.peakArmed=true; dir.peakAt=moves; }
+  else if(dir.peakArmed && D<CFG.thetaLow){
+    if(moves-dir.peakAt<=CFG.recoverWindow){ dir.recoveries++; pushLog('recover',{at:moves}); }
+    dir.peakArmed=false;
+  }
+
+  const s=chooseSpawn(board);
+  let spawn=null;
+  if(s){ board[s.cell]=s.val; spawn=s; if(s.rank!==null) dir.ranks.push(s.rank); }
+
+  log.push({move:moves, dir:d, gained:m.gained, blunder:+b.toFixed(3),
+    kappa:+dir.kappa.toFixed(2), state:dir.kstate, D:+D.toFixed(3),
+    spawn: spawn?{cell:spawn.cell,val:spawn.val,kl:+spawn.kl.toFixed(4),rank:spawn.rank===null?null:+spawn.rank.toFixed(3)}:null,
+    empties:emptyCells(board).length, score});
+  if(spawn) pushLog(spawn.manip?'manip':'fair',{m:moves,cell:spawn.cell,kl:spawn.kl,st:dir.kstate});
+
+  render(spawn?spawn.cell:-1, spawn?spawn.manip:false);
+  telemetry();
+
+  if(!anyMove(board)){
+    over=true;
+    dir.unfairDeath = (dir.lastB!==null && dir.lastB<=CFG.tau);
+    $('overt').textContent = dir.unfairDeath?'理不尽':'終';
+    $('overs').textContent = dir.unfairDeath
+      ? '直前の一手は悪くなかった。これは演出家の設計ミスとして記録される。'
+      : `${moves}手 / ${score.toLocaleString()}点 / 回復${dir.recoveries}回`;
+    $('over').classList.add('on');
+    stopBot();
+  }
+}
+
+function pushLog(kind,o){
+  const el=document.createElement('div');
+  const mark = kind==='recover' ? '<b class="m">回</b>' : kind==='manip' ? '<b>手</b>' : '<b class="f">・</b>';
+  const txt = kind==='recover' ? `回復成立 @${o.at}手`
+    : `${String(o.m).padStart(3,' ')} ${o.st} cell${o.cell} KL=${o.kl.toFixed(3)}`;
+  el.innerHTML=mark+'<span>'+txt+'</span>';
+  const L=$('loglist'); L.prepend(el);
+  while(L.children.length>60) L.lastChild.remove();
+  $('scount').textContent=log.length;
+}
+
+/* ============================================================
+   6. 描画
+   ============================================================ */
+const PAL={2:['#F2ECDD','#3A3128'],4:['#E5DAC0','#3A3128'],8:['#D3C29A','#2A2118'],
+16:['#C0A776','#2A2118'],32:['#A98A57','#F5F0E3'],64:['#8E6A45','#F5F0E3'],
+128:['#6E4A3C','#F5F0E3'],256:['#57343A','#F5F0E3'],512:['#3C2C42','#F5F0E3'],
+1024:['#26304F','#EFE8D8'],2048:['#1B3A63','#C9A227'],4096:['#14504F','#EFE8D8'],
+8192:['#B8901F','#241E18'],16384:['#D2452A','#fff'],32768:['#7A1F12','#fff']};
+
+(function bg(){ const g=$('bg'); for(let i=0;i<16;i++){const d=document.createElement('div');d.className='cell';g.appendChild(d);} })();
+
+function render(newCell=-1, manip=false){
+  const L=$('layer'); L.innerHTML='';
+  for(let i=0;i<16;i++){
+    const d=document.createElement('div');
+    const v=board[i];
+    if(v){
+      const [bgc,fg]=PAL[v]||['#4A1410','#fff'];
+      d.className='tile'+(i===newCell?' pop':'');
+      d.style.background=bgc; d.style.color=fg;
+      const len=String(v).length;
+      d.style.fontSize= len>4?'clamp(13px,3.4vw,20px)' : len>3?'clamp(16px,4.2vw,25px)'
+        : len>2?'clamp(19px,5vw,30px)':'clamp(23px,6vw,36px)';
+      if(v>=2048) d.style.boxShadow='inset 0 0 0 1.5px rgba(201,162,39,.55)';
+      d.textContent=v;
+      if(i===newCell && manip && reveal){
+        const h=document.createElement('div'); h.className='hand show';
+        h.innerHTML='<svg viewBox="0 0 100 100" width="100%" height="100%">'+
+          '<path d="M18 74 C34 40, 50 22, 82 20" stroke="#D2452A" stroke-width="9" fill="none" stroke-linecap="round" opacity=".85"/>'+
+          '<circle cx="82" cy="20" r="7" fill="#D2452A"/></svg>';
+        d.appendChild(h);
+      }
+    } else d.className='';
+    L.appendChild(d);
+  }
+  $('score').textContent=score.toLocaleString();
+  $('best').textContent=best.toLocaleString();
+  $('moves').textContent=moves;
+  $('maxt').textContent=Math.max(...board);
+}
+
+function telemetry(){
+  const k=dir.kappa;
+  const kv=$('kap'); kv.textContent=(k>=0?'':'−')+Math.abs(k).toFixed(2);
+  kv.style.color = k>0.05?'#D2452A' : k<-0.05?'#7FB6A8' : 'var(--kinari)';
+  $('kstate').textContent=dir.kstate;
+  const D=danger(board);
+  $('dv').textContent=D.toFixed(3);
+  const db=$('dbar'); db.style.width=(D*100)+'%';
+  db.style.background = D>CFG.thetaHigh?'#D2452A' : D>CFG.thetaLow?'#C9A227':'#7FB6A8';
+  $('bv').textContent = dir.lastB===null?'—':dir.lastB.toFixed(3)+(dir.lastB>CFG.tau?' ⚑':'');
+  $('rc').textContent=dir.recoveries;
+
+  const frac=Math.max(0,1-dir.spent/CFG.budget);
+  $('inkfill').style.height=(frac*100)+'%';
+  $('inkv').textContent=(CFG.budget-dir.spent).toFixed(1);
+  $('spent').textContent=dir.spent.toFixed(2);
+  $('cap').textContent=CFG.budget.toFixed(2);
+
+  const c=chi2p();
+  if(!c){ $('verdict').textContent='証拠不足'; $('pval').textContent='p = —  (n='+dir.ranks.length+')';
+    $('pbar').style.width='0%'; }
+  else{
+    $('pval').textContent='p = '+c.p.toFixed(3);
+    const v=$('verdict');
+    if(c.p<0.05){ v.textContent='露見'; v.style.color='#D2452A'; }
+    else if(c.p<0.20){ v.textContent='嫌疑'; v.style.color='#C9A227'; }
+    else { v.textContent='無罪'; v.style.color='#7FB6A8'; }
+    const pb=$('pbar'); pb.style.width=Math.min(100,c.p*100/0.5)+'%';
+    pb.style.background = c.p<0.05?'#D2452A':c.p<0.20?'#C9A227':'#7FB6A8';
+  }
+}
+
+/* ============================================================
+   7. 入力・ボット・書き出し
+   ============================================================ */
+const KEY={ArrowLeft:0,ArrowUp:1,ArrowRight:2,ArrowDown:3,a:0,w:1,d:2,s:3,A:0,W:1,D:2,S:3};
+addEventListener('keydown',e=>{
+  if(e.key in KEY){ e.preventDefault(); stopBot(); step(KEY[e.key]); }
+});
+let tx=0,ty=0;
+const tray=$('tray');
+tray.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+tray.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+  if(Math.hypot(dx,dy)<24) return;
+  stopBot();
+  step(Math.abs(dx)>Math.abs(dy) ? (dx>0?2:0) : (dy>0?3:1));
+},{passive:true});
+
+document.querySelectorAll('[data-mode]').forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll('[data-mode]').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+    dir.mode=btn.dataset.mode;
+    $('modelabel').textContent=btn.dataset.mode.toUpperCase();
+    newGame();
+  };
+});
+$('reveal').onclick=e=>{ reveal=!reveal; e.target.classList.toggle('on',reveal); };
+$('newg').onclick=()=>{ stopBot(); newGame(); };
+
+/* ボット代走：expectimax深さ2 ＋ ε雑音（実力較正用） */
+const EPS=0.10;
+function botStep(){
+  if(over){ stopBot(); return; }
+  const cands=[];
+  for(let d=0;d<4;d++){ const m=move(board,d); if(m.moved) cands.push({d, v:chanceAvg(m.b,1)}); }
+  if(!cands.length){ stopBot(); return; }
+  cands.sort((a,z)=>z.v-a.v);
+  const pick = (rnd()<EPS && cands.length>1) ? cands[1] : cands[0];
+  step(pick.d);
+}
+function stopBot(){ botOn=false; clearInterval(botTimer); $('bot').classList.remove('on'); }
+$('bot').onclick=e=>{
+  botOn=!botOn; e.target.classList.toggle('on',botOn);
+  clearInterval(botTimer);
+  if(botOn) botTimer=setInterval(botStep,90);
+};
+
+$('dl').onclick=()=>{
+  const c=chi2p();
+  const payload={
+    version:'kuroko-2048/1',
+    ts:new Date().toISOString(),
+    config:CFG, mode:dir.mode, actor: botOn?'bot':'human',
+    outcome:{score, moves, maxTile:Math.max(...board), over,
+      recoveries:dir.recoveries, unfairDeath:dir.unfairDeath, klSpent:+dir.spent.toFixed(4)},
+    detection: c?{chi2:+c.x.toFixed(3), p:+c.p.toFixed(4), n:dir.ranks.length,
+      exposed:c.p<0.05}:{n:dir.ranks.length, exposed:null},
+    satisfaction:{
+      recoveries:dir.recoveries,
+      logScore:+Math.log2(Math.max(2,score)).toFixed(3),
+      dangerVariance:+variance(log.map(x=>x.D)).toFixed(4),
+      penalty_unfairDeath:dir.unfairDeath?1:0
+    },
+    trace:log
+  };
+  const blob=new Blob([JSON.stringify(payload,null,1)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`kuroko_${dir.mode}_${Date.now()}.json`;
+  a.click(); URL.revokeObjectURL(a.href);
+};
+function variance(a){ if(!a.length) return 0; const m=a.reduce((x,y)=>x+y,0)/a.length;
+  return a.reduce((x,y)=>x+(y-m)*(y-m),0)/a.length; }
+
+newGame();
+</script>
+</body>
+</html>

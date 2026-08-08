@@ -1,0 +1,16 @@
+{
+  "__label": "baseline_director",
+  "__note": "L0で測定した現行値。ゲート不合格（露見 p≈0 / 予算超過87%）。これがL1の出発点。",
+  "mode": "director",
+  "kappaBase": 0.9,
+  "punishGain": 1.5,
+  "tau": 0.55,
+  "punishMoves": 3,
+  "mercyGain": 1.1,
+  "thetaHigh": 0.62,
+  "thetaLow": 0.38,
+  "recoverWindow": 12,
+  "budget": 8.0,
+  "spineBias": 0.7,
+  "T": 1.0
+}

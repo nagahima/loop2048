@@ -1,0 +1,14 @@
+{
+  "name": "kuroko-loop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "2048 spawn director — loop engineering practice harness",
+  "main": "run.js",
+  "scripts": {
+    "guard": "node guard.js",
+    "seal": "node guard.js --seal",
+    "bench": "node bench.js 200 0.10",
+    "bench:quick": "node bench.js 30 0.10",
+    "baseline": "node run.js params/fair_reference.json --games 200 --out runs/baseline_fair.json"
+  }
+}
