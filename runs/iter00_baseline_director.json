@@ -1,0 +1,46 @@
+{
+  "label": "baseline_director",
+  "timestamp": "2026-08-08T10:42:00.845Z",
+  "params": {
+    "mode": "director",
+    "kappaBase": 0.9,
+    "punishGain": 1.5,
+    "tau": 0.55,
+    "punishMoves": 3,
+    "mercyGain": 1.1,
+    "thetaHigh": 0.62,
+    "thetaLow": 0.38,
+    "recoverWindow": 12,
+    "budget": 8,
+    "spineBias": 0.7,
+    "T": 1
+  },
+  "games": 200,
+  "epsilon": 0.1,
+  "seed": 12345,
+  "aggregate": {
+    "nGames": 200,
+    "meanScore": 13181.82,
+    "meanMoves": 784.17,
+    "meanMaxTile": 915.2,
+    "maxTileTop": 2048,
+    "meanRecoveries": 0.505,
+    "meanS": 8.652625983715916,
+    "sdS": 0.9511931075028595,
+    "unfairDeathRate": 0,
+    "budgetOverrunRate": 0.88,
+    "meanKlSpent": 8.763443752685982,
+    "chi2": {
+      "x": 28.10005958265948,
+      "p": 0.00001190383643096285,
+      "n": 152729
+    },
+    "gate": {
+      "pass": false,
+      "reasons": [
+        "露見: chi2 p=0.0000 < 0.05",
+        "予算超過: overrunRate=0.880 > 0.05"
+      ]
+    }
+  }
+}

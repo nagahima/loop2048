@@ -1,0 +1,16 @@
+{
+  "__label": "candidate_18_tau90_mercy005",
+  "__note": "mercyGainがbudget到達後は無効化される構造を確認済み。mercyGainをほぼ0(0.05)にしてmercy側のKL消費を消し、回復ボーナス(observeDanger由来、独立)だけ残す。tauは0.90維持。",
+  "mode": "director",
+  "kappaBase": 0.0,
+  "punishGain": 1.5,
+  "tau": 0.90,
+  "punishMoves": 3,
+  "mercyGain": 0.05,
+  "thetaHigh": 0.62,
+  "thetaLow": 0.38,
+  "recoverWindow": 12,
+  "budget": 8.0,
+  "spineBias": 0.7,
+  "T": 1.0
+}

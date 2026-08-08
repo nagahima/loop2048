@@ -1,0 +1,16 @@
+{
+  "__label": "candidate_04_budget12",
+  "__note": "kappaBase=0で予算超過84%だった。懲罰/救済イベント自体の積算がbudget=8を超えるため、budgetを12に引き上げる。",
+  "mode": "director",
+  "kappaBase": 0.0,
+  "punishGain": 1.5,
+  "tau": 0.55,
+  "punishMoves": 3,
+  "mercyGain": 1.1,
+  "thetaHigh": 0.62,
+  "thetaLow": 0.38,
+  "recoverWindow": 12,
+  "budget": 12.0,
+  "spineBias": 0.7,
+  "T": 1.0
+}

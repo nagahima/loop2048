@@ -1,0 +1,16 @@
+{
+  "__label": "candidate_14_tau95",
+  "__note": "tauの上限側を探る対照。0.95ではほぼ最悪手にしか反応しなくなるはず。",
+  "mode": "director",
+  "kappaBase": 0.0,
+  "punishGain": 1.5,
+  "tau": 0.95,
+  "punishMoves": 3,
+  "mercyGain": 1.1,
+  "thetaHigh": 0.62,
+  "thetaLow": 0.38,
+  "recoverWindow": 12,
+  "budget": 8.0,
+  "spineBias": 0.7,
+  "T": 1.0
+}

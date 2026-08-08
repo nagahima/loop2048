@@ -1,0 +1,16 @@
+{
+  "__label": "candidate_08_weakgain_budget10",
+  "__note": "candidate_07と同じ弱化ゲインに、budgetだけ10に少し増やす。強さを絞った分の余裕をbudgetにわずかに回せるか確認。",
+  "mode": "director",
+  "kappaBase": 0.0,
+  "punishGain": 1.0,
+  "tau": 0.55,
+  "punishMoves": 3,
+  "mercyGain": 0.8,
+  "thetaHigh": 0.62,
+  "thetaLow": 0.38,
+  "recoverWindow": 12,
+  "budget": 10.0,
+  "spineBias": 0.7,
+  "T": 1.0
+}

@@ -1,0 +1,16 @@
+{
+  "__label": "candidate_33_longerpunish",
+  "__note": "punishMovesを3→6に伸ばし、1回のトリガーでより長く／確実にbudgetを使い切らせる。",
+  "mode": "director",
+  "kappaBase": 0.0,
+  "punishGain": 1.5,
+  "tau": 0.95,
+  "punishMoves": 6,
+  "mercyGain": 0.05,
+  "thetaHigh": 0.62,
+  "thetaLow": 0.38,
+  "recoverWindow": 12,
+  "budget": 8.0,
+  "spineBias": 0.0,
+  "T": 1.0
+}

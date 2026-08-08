@@ -1,0 +1,16 @@
+{
+  "__label": "candidate_01_kappa0_budget8",
+  "__note": "仮説: kappaBase=0.9が全手番に定数的にかかり続けることが露見と予算超過の原因。基調を0にし、懲罰(punishGain)・救済(mercyGain)のみで演出する。budgetは元のまま。",
+  "mode": "director",
+  "kappaBase": 0.0,
+  "punishGain": 1.5,
+  "tau": 0.55,
+  "punishMoves": 3,
+  "mercyGain": 1.1,
+  "thetaHigh": 0.62,
+  "thetaLow": 0.38,
+  "recoverWindow": 12,
+  "budget": 8.0,
+  "spineBias": 0.7,
+  "T": 1.0
+}

@@ -1,0 +1,16 @@
+{
+  "__label": "candidate_35_kappabase_reintro",
+  "__note": "最良構成(tau=0.95, spineBias=0, budget=8)にkappaBase=0.3を再導入。基調が0でなければ挙動が変わるか最終確認。",
+  "mode": "director",
+  "kappaBase": 0.3,
+  "punishGain": 1.5,
+  "tau": 0.95,
+  "punishMoves": 3,
+  "mercyGain": 0.05,
+  "thetaHigh": 0.62,
+  "thetaLow": 0.38,
+  "recoverWindow": 12,
+  "budget": 8.0,
+  "spineBias": 0.0,
+  "T": 1.0
+}

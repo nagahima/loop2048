@@ -1,0 +1,16 @@
+{
+  "__label": "candidate_36_thetalow_recoverwindow",
+  "__note": "最良構成(tau=0.95, spineBias=0, budget=8)にthetaLow(0.38→0.25)とrecoverWindow(12→20)を加え、回復判定を緩めてSへの影響のみ確認する（ゲートには影響しない想定=chooseSpawnのmercy分岐はthetaHighのみ使用、thetaLow/recoverWindowはobserveDangerの回復カウントのみに使われるため）。",
+  "mode": "director",
+  "kappaBase": 0.0,
+  "punishGain": 1.5,
+  "tau": 0.95,
+  "punishMoves": 3,
+  "mercyGain": 0.05,
+  "thetaHigh": 0.62,
+  "thetaLow": 0.25,
+  "recoverWindow": 20,
+  "budget": 8.0,
+  "spineBias": 0.0,
+  "T": 1.0
+}

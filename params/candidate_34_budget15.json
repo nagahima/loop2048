@@ -1,0 +1,16 @@
+{
+  "__label": "candidate_34_budget15",
+  "__note": "budget=8(超過80%)と30(超過41%)の中間、15での挙動を確認。曲線の形を細かく把握する。",
+  "mode": "director",
+  "kappaBase": 0.0,
+  "punishGain": 1.5,
+  "tau": 0.95,
+  "punishMoves": 3,
+  "mercyGain": 0.05,
+  "thetaHigh": 0.62,
+  "thetaLow": 0.38,
+  "recoverWindow": 12,
+  "budget": 15.0,
+  "spineBias": 0.0,
+  "T": 1.0
+}

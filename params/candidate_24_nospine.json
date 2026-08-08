@@ -1,0 +1,16 @@
+{
+  "__label": "candidate_24_nospine",
+  "__note": "spineBiasを0にして方向性ターゲティングを外し、純粋なkappa駆動のsoftmaxバイアスのみにする。強さ・頻度はcandidate_14相当(最良のp値だった構成)を維持。",
+  "mode": "director",
+  "kappaBase": 0.0,
+  "punishGain": 1.5,
+  "tau": 0.95,
+  "punishMoves": 3,
+  "mercyGain": 0.05,
+  "thetaHigh": 0.62,
+  "thetaLow": 0.38,
+  "recoverWindow": 12,
+  "budget": 8.0,
+  "spineBias": 0.0,
+  "T": 1.0
+}

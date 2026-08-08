@@ -1,0 +1,16 @@
+{
+  "__label": "candidate_28_nospine_hugebudget",
+  "__note": "tau=0.95でイベントは既に稀。budgetを実質無制限(1000)にし、天井に一度も到達しないゲームでの自然な消費量とchi2の水準を観測する。天井に到達しなければ超過率は原理的に0%になるはず。",
+  "mode": "director",
+  "kappaBase": 0.0,
+  "punishGain": 1.5,
+  "tau": 0.95,
+  "punishMoves": 3,
+  "mercyGain": 0.05,
+  "thetaHigh": 0.62,
+  "thetaLow": 0.38,
+  "recoverWindow": 12,
+  "budget": 1000.0,
+  "spineBias": 0.0,
+  "T": 1.0
+}

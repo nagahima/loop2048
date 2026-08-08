@@ -1,0 +1,16 @@
+{
+  "__label": "candidate_27_nospine_budget6",
+  "__note": "candidate_24(spineBias=0)を基準にbudgetだけ8→6に減らす対照。",
+  "mode": "director",
+  "kappaBase": 0.0,
+  "punishGain": 1.5,
+  "tau": 0.95,
+  "punishMoves": 3,
+  "mercyGain": 0.05,
+  "thetaHigh": 0.62,
+  "thetaLow": 0.38,
+  "recoverWindow": 12,
+  "budget": 6.0,
+  "spineBias": 0.0,
+  "T": 1.0
+}

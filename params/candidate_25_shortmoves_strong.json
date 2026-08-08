@@ -1,0 +1,16 @@
+{
+  "__label": "candidate_25_shortmoves_strong",
+  "__note": "punishGainは元の強さ(1.5)を維持し、punishMovesだけ3→1に短縮。1エピソードの継続時間を縮めてKLコストを下げつつ、強い・少数のイベントという良かった性質は保つ狙い。",
+  "mode": "director",
+  "kappaBase": 0.0,
+  "punishGain": 1.5,
+  "tau": 0.95,
+  "punishMoves": 1,
+  "mercyGain": 0.05,
+  "thetaHigh": 0.62,
+  "thetaLow": 0.38,
+  "recoverWindow": 12,
+  "budget": 8.0,
+  "spineBias": 0.7,
+  "T": 1.0
+}

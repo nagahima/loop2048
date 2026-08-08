@@ -1,0 +1,16 @@
+{
+  "__label": "candidate_03_kappa015",
+  "__note": "kappaBase=0だと基調の常時演出が完全に消える。0.15程度の弱い基調を残し、露見しない範囲でSが上がるか確認する対照。",
+  "mode": "director",
+  "kappaBase": 0.15,
+  "punishGain": 1.5,
+  "tau": 0.55,
+  "punishMoves": 3,
+  "mercyGain": 1.1,
+  "thetaHigh": 0.62,
+  "thetaLow": 0.38,
+  "recoverWindow": 12,
+  "budget": 8.0,
+  "spineBias": 0.7,
+  "T": 1.0
+}

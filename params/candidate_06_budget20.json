@@ -1,0 +1,16 @@
+{
+  "__label": "candidate_06_budget20",
+  "__note": "budgetをさらに上げて予算切れが起きにくい領域を探る上限側の対照。",
+  "mode": "director",
+  "kappaBase": 0.0,
+  "punishGain": 1.5,
+  "tau": 0.55,
+  "punishMoves": 3,
+  "mercyGain": 1.1,
+  "thetaHigh": 0.62,
+  "thetaLow": 0.38,
+  "recoverWindow": 12,
+  "budget": 20.0,
+  "spineBias": 0.7,
+  "T": 1.0
+}

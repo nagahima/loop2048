@@ -1,0 +1,16 @@
+{
+  "__label": "candidate_17_tau90_mercy06_budget6",
+  "__note": "candidate_15にbudget=6を組み合わせる。mercyを弱めた分、自然な消費量がbudgetを下回るなら、budgetを下げても超過率が悪化しないはず。",
+  "mode": "director",
+  "kappaBase": 0.0,
+  "punishGain": 1.5,
+  "tau": 0.90,
+  "punishMoves": 3,
+  "mercyGain": 0.6,
+  "thetaHigh": 0.62,
+  "thetaLow": 0.38,
+  "recoverWindow": 12,
+  "budget": 6.0,
+  "spineBias": 0.7,
+  "T": 1.0
+}

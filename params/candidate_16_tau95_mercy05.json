@@ -1,0 +1,16 @@
+{
+  "__label": "candidate_16_tau95_mercy05",
+  "__note": "tau=0.95(最も露見が良かった値)にmercyGain0.5を組み合わせる。",
+  "mode": "director",
+  "kappaBase": 0.0,
+  "punishGain": 1.5,
+  "tau": 0.95,
+  "punishMoves": 3,
+  "mercyGain": 0.5,
+  "thetaHigh": 0.62,
+  "thetaLow": 0.38,
+  "recoverWindow": 12,
+  "budget": 8.0,
+  "spineBias": 0.7,
+  "T": 1.0
+}

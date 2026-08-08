@@ -1,0 +1,16 @@
+{
+  "__label": "candidate_22_weakpunish_budget4",
+  "__note": "candidate_21よりさらにpunishGainを0.3に、budgetを4に。露見も超過率も両立する組み合わせを探る。",
+  "mode": "director",
+  "kappaBase": 0.0,
+  "punishGain": 0.3,
+  "tau": 0.90,
+  "punishMoves": 1,
+  "mercyGain": 0.05,
+  "thetaHigh": 0.62,
+  "thetaLow": 0.38,
+  "recoverWindow": 12,
+  "budget": 4.0,
+  "spineBias": 0.7,
+  "T": 1.0
+}

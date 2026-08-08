@@ -1,0 +1,16 @@
+{
+  "__label": "candidate_12_bothrarer",
+  "__note": "candidate_10とcandidate_11を合成。tauとthetaHighの両方を引き上げ、懲罰・救済ともにイベント頻度を絞る。",
+  "mode": "director",
+  "kappaBase": 0.0,
+  "punishGain": 1.5,
+  "tau": 0.80,
+  "punishMoves": 3,
+  "mercyGain": 1.1,
+  "thetaHigh": 0.78,
+  "thetaLow": 0.38,
+  "recoverWindow": 12,
+  "budget": 8.0,
+  "spineBias": 0.7,
+  "T": 1.0
+}

@@ -1,0 +1,16 @@
+{
+  "__label": "candidate_31_allgood_weakgain",
+  "__note": "これまでに判明した「良い」設定(tau高, spineBias0, punishMoves3=元のまま)をすべて保持した上で、punishGainだけ弱める(1.5→0.3)。iter08のcandidate_21はpunishMoves=1と同時に弱めたため交絡していた。punishMovesを保ったまま弱めた場合を単独で確認する。",
+  "mode": "director",
+  "kappaBase": 0.0,
+  "punishGain": 0.3,
+  "tau": 0.95,
+  "punishMoves": 3,
+  "mercyGain": 0.05,
+  "thetaHigh": 0.62,
+  "thetaLow": 0.38,
+  "recoverWindow": 12,
+  "budget": 8.0,
+  "spineBias": 0.0,
+  "T": 1.0
+}

@@ -1,0 +1,16 @@
+{
+  "__label": "candidate_07_weakgain",
+  "__note": "budgetを上げると露見が悪化すると判明。budgetはcandidate_01の8.0に戻し、代わりにpunishGain/mercyGainを弱めて1イベントあたりのKL消費・偏りを小さくする。",
+  "mode": "director",
+  "kappaBase": 0.0,
+  "punishGain": 1.0,
+  "tau": 0.55,
+  "punishMoves": 3,
+  "mercyGain": 0.8,
+  "thetaHigh": 0.62,
+  "thetaLow": 0.38,
+  "recoverWindow": 12,
+  "budget": 8.0,
+  "spineBias": 0.7,
+  "T": 1.0
+}

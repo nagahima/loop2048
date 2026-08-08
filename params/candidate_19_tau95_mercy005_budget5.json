@@ -1,0 +1,16 @@
+{
+  "__label": "candidate_19_tau95_mercy005_budget5",
+  "__note": "candidate_18よりtauをさらに上げ(0.95)、mercy消費もほぼ0にした状態でbudgetを5まで下げてみる。punish由来の消費だけならbudget=5でも天井に届きにくいはず。",
+  "mode": "director",
+  "kappaBase": 0.0,
+  "punishGain": 1.5,
+  "tau": 0.95,
+  "punishMoves": 3,
+  "mercyGain": 0.05,
+  "thetaHigh": 0.62,
+  "thetaLow": 0.38,
+  "recoverWindow": 12,
+  "budget": 5.0,
+  "spineBias": 0.7,
+  "T": 1.0
+}

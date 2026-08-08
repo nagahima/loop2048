@@ -1,0 +1,16 @@
+{
+  "__label": "candidate_13_tau90",
+  "__note": "tau=0.80でp=0.0464まで改善した。さらに0.90まで上げ、懲罰イベントをより稀にする。",
+  "mode": "director",
+  "kappaBase": 0.0,
+  "punishGain": 1.5,
+  "tau": 0.90,
+  "punishMoves": 3,
+  "mercyGain": 1.1,
+  "thetaHigh": 0.62,
+  "thetaLow": 0.38,
+  "recoverWindow": 12,
+  "budget": 8.0,
+  "spineBias": 0.7,
+  "T": 1.0
+}

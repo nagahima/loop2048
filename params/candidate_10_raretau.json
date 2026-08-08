@@ -1,0 +1,16 @@
+{
+  "__label": "candidate_10_raretau",
+  "__note": "gain/budgetの強弱では露見を解消できないと判明。tauを0.55→0.80に上げ、より深刻な悪手のときだけ懲罰が発火するようにしてイベント頻度自体を減らす。",
+  "mode": "director",
+  "kappaBase": 0.0,
+  "punishGain": 1.5,
+  "tau": 0.80,
+  "punishMoves": 3,
+  "mercyGain": 1.1,
+  "thetaHigh": 0.62,
+  "thetaLow": 0.38,
+  "recoverWindow": 12,
+  "budget": 8.0,
+  "spineBias": 0.7,
+  "T": 1.0
+}

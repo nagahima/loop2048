@@ -1,0 +1,16 @@
+{
+  "__label": "candidate_23_hightemp",
+  "__note": "gainを弱める代わりに温度Tを1.0→2.5に上げてsoftmaxを丸め、1ピックあたりのKLコスト自体を下げる別アプローチ。punishGain/tauは元(tau=0.90)のまま。",
+  "mode": "director",
+  "kappaBase": 0.0,
+  "punishGain": 1.5,
+  "tau": 0.90,
+  "punishMoves": 3,
+  "mercyGain": 0.05,
+  "thetaHigh": 0.62,
+  "thetaLow": 0.38,
+  "recoverWindow": 12,
+  "budget": 8.0,
+  "spineBias": 0.7,
+  "T": 2.5
+}

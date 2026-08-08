@@ -1,0 +1,16 @@
+{
+  "__label": "candidate_21_weakpunish_shortmoves",
+  "__note": "tau=0.90で頻度は既に絞れている。punishGainを1.5→0.5、punishMovesを3→1に縮め、1回のイベントの総KLコストを小さくする。1回あたりの相対超過が小さくなればbudget=8での予算超過率が改善するはず。",
+  "mode": "director",
+  "kappaBase": 0.0,
+  "punishGain": 0.5,
+  "tau": 0.90,
+  "punishMoves": 1,
+  "mercyGain": 0.05,
+  "thetaHigh": 0.62,
+  "thetaLow": 0.38,
+  "recoverWindow": 12,
+  "budget": 8.0,
+  "spineBias": 0.7,
+  "T": 1.0
+}

@@ -1,0 +1,16 @@
+{
+  "__label": "candidate_29_nospine_budget30",
+  "__note": "budget=8(超過80%)とbudget=1000(超過0%だがchi2壊滅)の中間、budget=30での挙動を確認する。",
+  "mode": "director",
+  "kappaBase": 0.0,
+  "punishGain": 1.5,
+  "tau": 0.95,
+  "punishMoves": 3,
+  "mercyGain": 0.05,
+  "thetaHigh": 0.62,
+  "thetaLow": 0.38,
+  "recoverWindow": 12,
+  "budget": 30.0,
+  "spineBias": 0.0,
+  "T": 1.0
+}

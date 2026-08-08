@@ -1,0 +1,16 @@
+{
+  "__label": "candidate_09_shortpunish",
+  "__note": "強さは元のgainのまま、懲罰の持続手数(punishMoves)を3→2に短縮して1回のイベントの総露出時間を減らす対照。",
+  "mode": "director",
+  "kappaBase": 0.0,
+  "punishGain": 1.5,
+  "tau": 0.55,
+  "punishMoves": 2,
+  "mercyGain": 1.1,
+  "thetaHigh": 0.62,
+  "thetaLow": 0.38,
+  "recoverWindow": 12,
+  "budget": 8.0,
+  "spineBias": 0.7,
+  "T": 1.0
+}

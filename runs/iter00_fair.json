@@ -1,0 +1,32 @@
+{
+  "label": "fair_reference",
+  "timestamp": "2026-08-08T10:40:41.316Z",
+  "params": {
+    "mode": "fair"
+  },
+  "games": 200,
+  "epsilon": 0.1,
+  "seed": 12345,
+  "aggregate": {
+    "nGames": 200,
+    "meanScore": 14189.16,
+    "meanMoves": 829.405,
+    "meanMaxTile": 1002.88,
+    "maxTileTop": 2048,
+    "meanRecoveries": 0.645,
+    "meanS": 8.84334352419609,
+    "sdS": 1.0978191408096896,
+    "unfairDeathRate": 0,
+    "budgetOverrunRate": 0,
+    "meanKlSpent": 0,
+    "chi2": {
+      "x": 2.425319721646799,
+      "p": 0.6580564822506447,
+      "n": 161234
+    },
+    "gate": {
+      "pass": true,
+      "reasons": []
+    }
+  }
+}

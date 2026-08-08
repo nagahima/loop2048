@@ -1,0 +1,16 @@
+{
+  "__label": "candidate_32_strongerpunish",
+  "__note": "punishGainをさらに強め(1.5→3.0)、懲罰1回でbudgetを一気に使い切らせて残りを完全に一様化する狙い。",
+  "mode": "director",
+  "kappaBase": 0.0,
+  "punishGain": 3.0,
+  "tau": 0.95,
+  "punishMoves": 3,
+  "mercyGain": 0.05,
+  "thetaHigh": 0.62,
+  "thetaLow": 0.38,
+  "recoverWindow": 12,
+  "budget": 8.0,
+  "spineBias": 0.0,
+  "T": 1.0
+}
