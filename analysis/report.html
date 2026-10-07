@@ -1,0 +1,890 @@
+<title>演出家と物差し</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+
+<style>
+:root{
+  --ground:#EDEDEA;
+  --surface:#FCFCFB;
+  --surface-2:#F5F5F2;
+  --ink:#15181B;
+  --ink-2:#565D63;
+  --ink-3:#868D93;
+  --rule:#DBDBD5;
+  --rule-2:#C7C7C0;
+  --s-red:#D2452A;
+  --s-blue:#3D6FD6;
+  --s-teal:#2C8C6E;
+  --s-gold:#B8860B;
+  --red-wash:rgba(210,69,42,.10);
+  --teal-wash:rgba(44,140,110,.12);
+  --blue-wash:rgba(61,111,214,.10);
+  --shadow:0 1px 2px rgba(21,24,27,.05),0 6px 18px rgba(21,24,27,.05);
+  --display:"Shippori Mincho",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#111316;
+    --surface:#17191C;
+    --surface-2:#1D2024;
+    --ink:#E6E5E1;
+    --ink-2:#A0A6AC;
+    --ink-3:#6E767D;
+    --rule:#2A2D32;
+    --rule-2:#3A3E44;
+    --s-red:#DE5A3C;
+    --s-blue:#5B8AE0;
+    --s-teal:#3FA98D;
+    --s-gold:#B8891A;
+    --red-wash:rgba(222,90,60,.14);
+    --teal-wash:rgba(63,169,141,.15);
+    --blue-wash:rgba(91,138,224,.13);
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.32);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#111316;
+  --surface:#17191C;
+  --surface-2:#1D2024;
+  --ink:#E6E5E1;
+  --ink-2:#A0A6AC;
+  --ink-3:#6E767D;
+  --rule:#2A2D32;
+  --rule-2:#3A3E44;
+  --s-red:#DE5A3C;
+  --s-blue:#5B8AE0;
+  --s-teal:#3FA98D;
+  --s-gold:#B8891A;
+  --red-wash:rgba(222,90,60,.14);
+  --teal-wash:rgba(63,169,141,.15);
+  --blue-wash:rgba(91,138,224,.13);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.32);
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.page{max-width:1020px;margin-inline:auto;padding:0 clamp(18px,4vw,44px) 88px}
+
+.masthead{padding:clamp(44px,7vw,84px) 0 30px;border-bottom:2px solid var(--ink)}
+.kicker{
+  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--s-red);margin:0 0 20px
+}
+h1{
+  font-family:var(--display);font-weight:700;
+  font-size:clamp(38px,7.2vw,68px);line-height:1.14;letter-spacing:.01em;
+  margin:0 0 22px;text-wrap:balance
+}
+.standfirst{
+  max-width:60ch;font-size:clamp(16px,1.9vw,19px);line-height:1.9;
+  color:var(--ink-2);margin:0
+}
+.standfirst strong{color:var(--ink);font-weight:700}
+
+.runmeta{
+  display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:30px;
+  font-family:var(--mono);font-size:11.5px;color:var(--ink-3);letter-spacing:.02em
+}
+.runmeta span{white-space:nowrap}
+.runmeta b{color:var(--ink-2);font-weight:600}
+
+.verdicts{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:2px;margin:0;border:1px solid var(--rule);border-radius:3px;
+  overflow:hidden;background:var(--rule)
+}
+.verdict{background:var(--surface);padding:22px 22px 20px}
+.verdict .num{
+  font-family:var(--mono);font-weight:600;font-size:clamp(30px,4.6vw,42px);
+  line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums;display:block
+}
+.verdict .num.red{color:var(--s-red)}
+.verdict .num.blue{color:var(--s-blue)}
+.verdict .num.gold{color:var(--s-gold)}
+.verdict .cap{display:block;margin-top:10px;font-size:13px;line-height:1.65;color:var(--ink-2)}
+
+section{padding-top:clamp(52px,7vw,88px)}
+.sec-head{display:grid;gap:4px 30px;align-items:baseline;margin-bottom:8px}
+.sec-id{
+  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.13em;
+  color:var(--ink-3);text-transform:uppercase;padding-top:.7em
+}
+h2{
+  font-family:var(--display);font-weight:600;font-size:clamp(25px,3.6vw,34px);
+  line-height:1.35;margin:0;letter-spacing:.01em;text-wrap:balance
+}
+h3{
+  font-family:var(--display);font-weight:600;font-size:clamp(18px,2.2vw,21px);
+  line-height:1.5;margin:38px 0 12px;letter-spacing:.01em
+}
+.prose{max-width:66ch}
+.prose p{margin:0 0 1.1em}
+.prose p:last-child{margin-bottom:0}
+.prose strong{font-weight:700}
+.lede{font-size:17px;color:var(--ink-2)}
+mark{background:var(--red-wash);color:inherit;padding:.08em .3em;border-radius:2px;font-weight:500}
+code{font-family:var(--mono);font-size:.88em;background:var(--surface-2);
+  border:1px solid var(--rule);border-radius:3px;padding:.08em .38em}
+
+@media (min-width:940px){
+  .sec-head{grid-template-columns:118px minmax(0,1fr)}
+  .sec-body{display:grid;grid-template-columns:118px minmax(0,1fr);gap:30px}
+  .sec-body>.sec-spacer{grid-column:1}
+  .sec-body>*{grid-column:2}
+  .sec-body>.bleed{grid-column:1/-1}
+}
+
+figure{
+  margin:30px 0 0;background:var(--surface);border:1px solid var(--rule);
+  border-radius:4px;box-shadow:var(--shadow);overflow:hidden
+}
+.fig-head{padding:20px 24px 0}
+.fig-title{font-weight:700;font-size:15px;margin:0 0 5px;letter-spacing:.01em}
+.fig-sub{font-size:12.5px;line-height:1.7;color:var(--ink-3);margin:0;max-width:72ch}
+.fig-body{padding:8px 12px 4px;overflow-x:auto}
+.fig-body svg{display:block;min-width:520px;width:100%;height:auto}
+figcaption{
+  padding:14px 24px 20px;font-size:12.5px;line-height:1.75;color:var(--ink-2);
+  border-top:1px solid var(--rule);margin-top:8px;background:var(--surface-2)
+}
+figcaption b{color:var(--ink);font-weight:700}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;padding:4px 24px 14px}
+.legend span{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--ink-2);font-weight:500}
+.swatch{width:11px;height:11px;border-radius:2px;flex:none}
+.swatch.hollow{background:transparent;border:2px solid currentColor;border-radius:50%}
+
+.codecmp{display:grid;gap:2px;margin:26px 0 0;background:var(--rule);
+  border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+@media (min-width:700px){.codecmp{grid-template-columns:1fr 1fr}}
+.codecmp>div{background:var(--surface);padding:18px 20px}
+.codecmp .who{
+  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;margin:0 0 10px
+}
+.codecmp .who.a{color:var(--s-blue)}
+.codecmp .who.b{color:var(--s-red)}
+.codecmp pre{
+  margin:0;font-family:var(--mono);font-size:12.5px;line-height:1.75;
+  color:var(--ink);overflow-x:auto;white-space:pre
+}
+.codecmp .note{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink-3)}
+.depth{color:var(--s-red);font-weight:600}
+
+.tablewrap{margin:28px 0 0;overflow-x:auto;border:1px solid var(--rule);
+  border-radius:4px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:13.5px}
+caption{text-align:left;padding:16px 18px 12px;font-size:12.5px;color:var(--ink-3);line-height:1.7}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--ink-3);border-bottom:1px solid var(--rule-2);
+  white-space:nowrap;background:var(--surface-2)
+}
+tbody tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.param{font-family:var(--mono);font-size:12.5px;white-space:nowrap;color:var(--ink)}
+.tag{
+  display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:600;
+  letter-spacing:.06em;padding:2px 7px;border-radius:2px;white-space:nowrap
+}
+.tag.fail{background:var(--red-wash);color:var(--s-red)}
+.tag.pass{background:var(--teal-wash);color:var(--s-teal)}
+.tag.mid{background:var(--blue-wash);color:var(--s-blue)}
+
+.callout{
+  margin:34px 0 0;padding:22px 26px;background:var(--surface);
+  border-left:3px solid var(--s-red);border-radius:0 4px 4px 0;box-shadow:var(--shadow)
+}
+.callout .lbl{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--s-red);margin:0 0 9px
+}
+.callout p{margin:0 0 .85em;font-size:14.5px;line-height:1.85}
+.callout p:last-child{margin-bottom:0}
+.callout.blue{border-left-color:var(--s-blue)}
+.callout.blue .lbl{color:var(--s-blue)}
+
+.opts{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:2px;
+  background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.opts li{background:var(--surface);padding:18px 22px;display:grid;gap:3px 16px}
+@media (min-width:640px){.opts li{grid-template-columns:auto minmax(0,1fr)}}
+.opts .n{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--s-blue);padding-top:.2em}
+.opts .t{font-weight:700;font-size:14.5px}
+.opts .d{font-size:13.5px;line-height:1.75;color:var(--ink-2);grid-column:-2/-1}
+
+#tip{
+  position:fixed;z-index:50;pointer-events:none;opacity:0;transition:opacity .1s;
+  background:var(--ink);color:var(--ground);font-family:var(--mono);font-size:11.5px;
+  line-height:1.6;padding:7px 10px;border-radius:3px;max-width:260px;white-space:pre-line
+}
+#tip.on{opacity:1}
+
+.foot{margin-top:clamp(56px,8vw,92px);padding-top:26px;border-top:1px solid var(--rule);
+  font-size:12.5px;line-height:1.85;color:var(--ink-3);max-width:72ch}
+.foot code{font-size:.9em}
+
+svg text{font-family:var(--body)}
+svg .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:focus-visible{outline:2px solid var(--s-blue);outline-offset:2px}
+</style>
+
+<div class="page">
+
+<header class="masthead">
+  <p class="kicker">kuroko-loop — L1 パラメータ探索 報告</p>
+  <h1>演出家と物差し</h1>
+  <p class="standfirst">
+    2048の「湧き演出家」を、露見せずに面白くする設定を探した。36候補・11パラメータを掃引して、
+    <strong>両方のゲートを同時に通る設定は一つも見つからなかった。</strong>
+    さらに追加調査で、演出家の懲罰を起動している悪手判定そのものに欠陥が見つかった——
+    <strong>その発火の75%は、プレイヤー自身の最善手だった。</strong>
+  </p>
+  <p class="runmeta">
+    <span><b>36</b> 候補</span>
+    <span><b>11</b> パラメータ</span>
+    <span>budget <b>3–1000</b> を掃引</span>
+    <span>seed <b>12345</b> 固定</span>
+    <span>ε <b>0.10</b></span>
+    <span>評価器 <b>無改変</b>（guard.js OK）</span>
+  </p>
+</header>
+
+<section>
+  <div class="sec-head">
+    <div class="sec-id">結論</div>
+    <h2>合格領域に入ったのは、何もしない対照群だけだった</h2>
+  </div>
+  <div class="sec-body">
+    <div class="sec-spacer"></div>
+    <div class="prose lede">
+      <p>
+        演出家には二つの関門がある。<b>露見検定</b>（湧きの偏りが統計的に検出されないこと、p&gt;0.05）と
+        <b>予算超過率</b>（悪意予算の使い過ぎが5%未満の対局に収まること）。
+        36の設定すべてを、この二つの軸の上に置いたのが下の図。
+        左上の緑の枠が「両方合格」の領域で、そこに入っている点はただ一つ——
+        湧きを一切いじらない <code>fair_reference</code> だけだった。
+      </p>
+    </div>
+
+    <figure class="bleed">
+      <div class="fig-head">
+        <p class="fig-title">36候補の着地点</p>
+        <p class="fig-sub">横軸=予算超過率（低いほど良い）、縦軸=露見検定のp値（高いほど良い、対数軸）。左上の枠内が両ゲート合格。</p>
+      </div>
+      <div class="legend">
+        <span><i class="swatch" style="background:var(--s-teal)"></i>公平モード（対照群）</span>
+        <span><i class="swatch" style="background:var(--s-gold)"></i>出発点 baseline_director</span>
+        <span><i class="swatch" style="background:var(--s-blue)"></i>探索した候補</span>
+        <span style="color:var(--ink-3)"><i class="swatch hollow" style="color:var(--ink-3)"></i>p が 0.0001 未満（下端に丸め）</span>
+      </div>
+      <div class="fig-body"><svg id="c1" viewBox="0 0 780 480" role="img" aria-label="予算超過率とp値の散布図。左上の合格領域には公平モードの1点のみ。"></svg></div>
+      <figcaption>
+        演出をする設定は、例外なく合格領域の外に落ちた。<b>κを強くすれば露見し、弱くすれば予算の使い方が破綻する。</b>
+        中間を狙った候補も、両方の閾値の内側には一つも入らなかった。
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <div class="sec-id">発見 1<br>iter02–10</div>
+    <h2>二つのゲートは、同じ一本のダイヤルの両端だった</h2>
+  </div>
+  <div class="sec-body">
+    <div class="sec-spacer"></div>
+    <div class="prose">
+      <p>
+        なぜ両立しないのか。原因は <code>director.js</code> の予算の実装にある。
+        消費KLが <code>budget</code> に達した瞬間、演出家は「予算切れ」に固定され、
+        <mark>そのゲームの残り全手番が完全な一様抽選になる</mark>。消費量は単調増加なので、一度切れたら戻らない。
+      </p>
+      <p>
+        するとこうなる。<b>早くbudgetに到達すれば、対局の大部分が無バイアスで「希釈」され、露見検定は通りやすくなる。</b>
+        しかし早く到達するということは、到達を起こした最後の一撃が大きいということで、それは
+        <code>spent &gt; budget×1.02</code> の超過判定を必ず踏む。
+        逆に一撃を小さくすれば超過は避けられるが、今度はbudgetに到達しないまま
+        弱いバイアスが対局全体に広がり続け、希釈が起きずに露見する。
+      </p>
+      <p>budgetを3から1000まで振ると、この関係がそのまま曲線に出る。</p>
+    </div>
+
+    <figure class="bleed">
+      <div class="fig-head">
+        <p class="fig-title">budgetを振ったときの二つのゲート</p>
+        <p class="fig-sub">tau=0.95・spineBias=0 に固定して budget のみ掃引（各100対局）。破線がそれぞれの合格ライン。</p>
+      </div>
+      <div class="fig-body"><svg id="c2" viewBox="0 0 780 520" role="img" aria-label="budgetに対するchi2統計量と予算超過率の2段グラフ。両者は逆方向に動き、同時に合格ラインの内側に入らない。"></svg></div>
+      <figcaption>
+        上段が合格になる範囲（budget 6〜8）では下段が87〜80%で不合格。下段が合格に近づく範囲（budget 60以上）では
+        上段のchi2が901〜4849に達して壊滅。<b>二つの帯は一度も重ならない。</b>
+      </figcaption>
+    </figure>
+
+    <div class="callout">
+      <p class="lbl">棄却した方策族</p>
+      <p>
+        強さ（punishGain 0.3〜3.0）、頻度（tau 0.55〜0.95）、持続手数（punishMoves 1〜6）、
+        温度（T 1.0/2.5）、方向性（spineBias 0/0.7）を個別にも組み合わせても掃引したが、
+        どの軸も露見と超過を逆方向に動かすだけだった。
+        <b>「弱く・多く」より「強く・少なく」の方が露見しにくい</b>という一貫した傾向があり、
+        これは同じ総消費量に達するまでのイベント回数が減るためと考えられる。
+      </p>
+    </div>
+
+    <div class="tablewrap bleed">
+      <table>
+        <caption>11パラメータの掃引結果（露見検定・予算超過率への効き方）</caption>
+        <thead>
+          <tr><th>パラメータ</th><th>試した範囲</th><th>判定</th><th>わかったこと</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="param">kappaBase</td><td class="param">0 / 0.15 / 0.3 / 0.9</td><td><span class="tag mid">0が最良</span></td><td>基調バイアスは対局全体に持続するため、再導入すると即座にp値が壊れる</td></tr>
+          <tr><td class="param">tau</td><td class="param">0.55 / 0.80 / 0.90 / 0.95</td><td><span class="tag mid">0.95が最良</span></td><td>懲罰の発火頻度を絞ると露見は改善。ただし超過率は動かない</td></tr>
+          <tr><td class="param">spineBias</td><td class="param">0 / 0.7</td><td><span class="tag mid">0が最良</span></td><td>弱点への方向性が盤面位置と相関した構造的な偏りを生み、検出力を上げていた</td></tr>
+          <tr><td class="param">punishGain</td><td class="param">0.3 / 0.5 / 1.0 / 1.5 / 3.0</td><td><span class="tag fail">効かない</span></td><td>弱めると必要イベント回数が増えて露見が悪化、強めると超過が悪化</td></tr>
+          <tr><td class="param">punishMoves</td><td class="param">1 / 2 / 3 / 6</td><td><span class="tag fail">効かない</span></td><td>短縮すると回数が増えて露見が悪化。3（既定）が最良</td></tr>
+          <tr><td class="param">budget</td><td class="param">3 〜 1000</td><td><span class="tag fail">効かない</span></td><td>二つのゲートを逆方向に動かす主軸。重なる範囲が存在しない</td></tr>
+          <tr><td class="param">T（温度）</td><td class="param">1.0 / 2.5</td><td><span class="tag fail">効かない</span></td><td>softmaxを丸めるのはpunishGainを弱めるのと同じ効果で、同じ理由で失敗</td></tr>
+          <tr><td class="param">mercyGain</td><td class="param">0 〜 1.1</td><td><span class="tag fail">無関係</span></td><td>予算ロック後は常に上書きされるため、値を変えても結果が1桁まで一致した</td></tr>
+          <tr><td class="param">thetaHigh</td><td class="param">0.62 / 0.78</td><td><span class="tag fail">封印</span></td><td>救済の発動条件と回復カウントが同じ閾値を共有。動かすとSの回復ボーナスが崩壊（0.59→0.01）</td></tr>
+          <tr><td class="param">thetaLow<br>recoverWindow</td><td class="param">0.25–0.38 / 12–20</td><td><span class="tag mid">ゲート外</span></td><td>observeDangerの回復カウントにしか使われず、p値・超過率は完全に不変</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <div class="sec-id">発見 2<br>追補</div>
+    <h2>懲罰を起動していた悪手判定は、プレイヤー本人より一手浅かった</h2>
+  </div>
+  <div class="sec-body">
+    <div class="sec-spacer"></div>
+    <div class="prose">
+      <p>
+        「単一手としては悪手だが、長い目で見ると妙手であるものをどう判断するか」という問いから追加調査した。
+        まずコードを並べると、構造的な非対称が見える。
+      </p>
+    </div>
+
+    <div class="codecmp bleed">
+      <div>
+        <p class="who a">プレイヤー（bot.js）が手を選ぶとき</p>
+<pre>cands.push({ d,
+  v: chanceAvg(m.b, <span class="depth">1</span>) });</pre>
+        <p class="note">深さ1で読んで、その中の最善を指す。</p>
+      </div>
+      <div>
+        <p class="who b">判定者（sim.js）が悪手を採点するとき</p>
+<pre>chosenVal = chanceAvg(m.b, <span class="depth">0</span>);
+b = (bestPlan.value - chosenVal) …</pre>
+        <p class="note">深さ0で採点する。<b>判定者の方が一手浅い。</b></p>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>
+        つまり、ボットが一手深く読んだ末に選んだ最善手が、浅い判定者からは悪手に見え得る——構造上そうなる。
+        実際にどれくらい起きているかを、公平モードで40局32,001手を観測して数えた。
+      </p>
+    </div>
+
+    <div class="verdicts bleed" style="margin-top:30px">
+      <div class="verdict">
+        <span class="num red">75.3%</span>
+        <span class="cap">悪手と判定された7,389手のうち、<b>ボット自身が選んだ最善手</b>だった割合</span>
+      </div>
+      <div class="verdict">
+        <span class="num gold">0.743</span>
+        <span class="cap">本人最善手の平均b。しきい値 <span style="font-family:var(--mono)">tau=0.55</span> を<b>上回っている</b></span>
+      </div>
+      <div class="verdict">
+        <span class="num blue">0.721</span>
+        <span class="cap">bの判別性能（AUC）。偶然の0.5よりは上だが、分離には遠い</span>
+      </div>
+    </div>
+
+    <figure class="bleed">
+      <div class="fig-head">
+        <p class="fig-title">誰が罰せられていたか</p>
+        <p class="fig-sub">上：悪手と判定された7,389手の内訳。下：二つの母集団の平均bと、懲罰しきい値の位置。</p>
+      </div>
+      <div class="fig-body"><svg id="c3" viewBox="0 0 780 300" role="img" aria-label="悪手判定の内訳。75.3%が本人最善手。平均bはしきい値の右側にある。"></svg></div>
+      <figcaption>
+        本人最善手（n=28,784）はεノイズ由来の手（n=3,217）より約9倍多い。
+        そのため<b>誤爆率20%が検出率58%を母数で圧倒し、発火の4分の3が誤爆になる</b>——典型的なベースレート問題。
+      </figcaption>
+    </figure>
+
+    <figure class="bleed">
+      <div class="fig-head">
+        <p class="fig-title">しきい値をどこに置いても分離できない</p>
+        <p class="fig-sub">εで強制された2番手を「真の悪手」とみなしたROC曲線。対角線は「まったく判別できない」水準。</p>
+      </div>
+      <div class="fig-body"><svg id="c4" viewBox="0 0 780 400" role="img" aria-label="ROC曲線。AUC0.721で対角線より上だが、既定しきい値では誤爆率20%に対し検出率58%にとどまる。"></svg></div>
+      <figcaption>
+        AUC=0.721。閾値を上げれば誤爆は減るが検出も同じだけ落ちる。
+        <b>bの二つの分布は大きく重なっており、単一のしきい値では切り分けられない。</b>
+      </figcaption>
+    </figure>
+
+    <h3>では「長い目で見ると妙手」はどう判定するか</h3>
+    <div class="prose">
+      <p>
+        静的な評価だけでは原理的に判別できない。必要なのは
+        <b>同じ乱数の下で、指さなかった手と比べて実際どうなったか</b>という反実仮想の比較で、それは事後にしか確定しない。
+        そこで、悪手と判定された局面から <b>(A) 実際に指した手</b> と <b>(B) 判定者が最善とした手</b> の両方を
+        H手ぶん継続し、<mark>同一シード（共通乱数）</mark>で比較した。共通乱数を使うのは、
+        「その手が良かったのか、たまたま良い湧きが来ただけか」を分離するためだ。
+      </p>
+    </div>
+
+    <figure class="bleed">
+      <div class="fig-head">
+        <p class="fig-title">悪手と呼ばれた手は、先を見るほど稼いでいた</p>
+        <p class="fig-sub">Δスコア = (実際に指した手) − (判定者が最善とした手)。各horizonで200件、誤差棒は95%信頼区間。</p>
+      </div>
+      <div class="fig-body"><svg id="c5" viewBox="0 0 780 360" role="img" aria-label="horizonごとのスコア差。5手先で+10.6、60手先で+78.0と単調に増加し、20手以降は統計的に有意。"></svg></div>
+      <figcaption>
+        Δスコアはhorizonが伸びるほど単調に増加し、<b>20手先以降は統計的にも有意</b>（t=2.22 / 2.95 / 2.36）。
+        一方ΔVはどのhorizonでも有意にならなかった（|t|&lt;1）——V自体が一手先の見た目を測る指標なので、長期の優劣を解像できていない。
+      </figcaption>
+    </figure>
+
+    <div class="callout">
+      <p class="lbl">評価器への疑義（正式な報告事項）</p>
+      <p>
+        疑わしいのは <code>evaluate.js</code> のS重み・chi2・ゲート閾値ではなく、<b><code>sim.js</code> の悪手量bの定義</b>だと考える。
+        bはプレイヤーより一手浅い視点から採点しており、その結果、発火の75%が誤爆、平均bが閾値を超え、
+        長期的にはむしろ逆相関ですらある。
+      </p>
+      <p>
+        そしてこのbは、演出家の懲罰トリガーそのものだ。懲罰こそがKL消費と露見の主因だった以上、
+        <b>発見1で行き詰まった二律背反の一部は、そもそも誤爆した懲罰にKLを浪費していたことに起因する可能性がある。</b>
+        <code>sim.js</code> の修正はこのループの権限外のため、変更せず報告する。
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <div class="sec-id">次の一手</div>
+    <h2>直すべきは方策ではなく、装置の側にある</h2>
+  </div>
+  <div class="sec-body">
+    <div class="sec-spacer"></div>
+    <div class="prose">
+      <p>悪手判定を作り直すなら、実装可能な選択肢は三つある。上から順にコストが上がる。</p>
+    </div>
+    <ol class="opts">
+      <li>
+        <span class="n">01</span><span class="t">深さを揃える</span>
+        <span class="d">判定者を <code>chanceAvg(·, 1)</code> にしてボットと同じ視点にする。誤爆の構造的原因の一部は消えるが、
+        20〜60手先で起きていた逆転は一手深くした程度では解消しないと考えられる。</span>
+      </li>
+      <li>
+        <span class="n">02</span><span class="t">判定を遅延させる</span>
+        <span class="d">bで即座に罰さず、N手保留する。実際に悪化が確認された場合のみ懲罰を確定させる。
+        既存の <code>punishTimer</code> 機構と相性がよく、追加コストも小さい。</span>
+      </li>
+      <li>
+        <span class="n">03</span><span class="t">反実仮想ロールアウト</span>
+        <span class="d">本調査で使った方式そのもの。正確だが計算コストが高いので、bが閾値を超えた候補局面に限定するのが現実的。</span>
+      </li>
+    </ol>
+
+    <div class="callout blue">
+      <p class="lbl">予算機構について</p>
+      <p>
+        発見1の二律背反は、予算が<b>ハードカットオフ</b>であることに由来する。
+        budget残量に応じてκが連続的に減衰する設計であれば、「早く到達させる／到達させない」の二択自体が消え、
+        この二律背反は生じなかった可能性が高い。ただし <code>director.js</code> のアルゴリズム変更は
+        パラメータ探索の権限外なので、判断は人間に委ねる。
+      </p>
+    </div>
+
+    <div class="prose">
+      <p style="margin-top:34px">
+        <b>params/best.json は変更していない。</b>
+        <code>gate=PASS</code> の候補が一度も出なかったため、CLAUDE.mdの手順6「通過したもののうち最良を反映」の対象が存在しない。
+        参考値として両ゲートのバランスが最も良かったのは <code>candidate_24</code>
+        （tau=0.95 / spineBias=0 / punishMoves=3 / punishGain=1.5 / budget=8）だが、
+        200対局での確認では p=0.0109・超過率79%で、やはり不合格だった。
+      </p>
+    </div>
+  </div>
+</section>
+
+<p class="foot">
+  全対局は seed=12345 固定・ε=0.10 で再現可能。露見検定に関わる判定は、
+  chi2統計量がサンプル数に比例して敏感になるため 100対局以上で行った（50対局のスクリーニングは
+  合格に見えても200対局で不合格になる例が複数あった）。
+  凍結対象の <code>evaluate.js</code> / <code>engine.js</code> / <code>heuristics.js</code> は全期間を通じて無改変で、
+  <code>guard.js</code> の検証を通過している。追加調査のスクリプトは <code>analysis/blunder_horizon.js</code>（観測専用）。
+</p>
+
+</div>
+
+<div id="tip" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var NS="http://www.w3.org/2000/svg";
+  function el(tag,attrs,parent){
+    var n=document.createElementNS(NS,tag);
+    if(attrs)for(var k in attrs){if(attrs[k]!==null&&attrs[k]!==undefined)n.setAttribute(k,attrs[k]);}
+    if(parent)parent.appendChild(n);
+    return n;
+  }
+  function txt(parent,x,y,s,o){
+    o=o||{};
+    var t=el("text",{x:x,y:y,fill:o.fill||"var(--ink-3)","font-size":o.size||11,
+      "text-anchor":o.anchor||"start","font-weight":o.weight||400,
+      "class":o.mono?"mono":null},parent);
+    t.textContent=s;return t;
+  }
+  var tip=document.getElementById("tip");
+  function bindTip(node,text){
+    node.addEventListener("mouseenter",function(){tip.textContent=text;tip.classList.add("on");});
+    node.addEventListener("mousemove",function(e){
+      var x=e.clientX+14,y=e.clientY+14;
+      if(x+270>window.innerWidth)x=e.clientX-270;
+      if(y+90>window.innerHeight)y=e.clientY-80;
+      tip.style.left=x+"px";tip.style.top=y+"px";
+    });
+    node.addEventListener("mouseleave",function(){tip.classList.remove("on");});
+  }
+
+  /* ============ C1 : scatter ============ */
+  var CAND=[
+    {l:"fair_reference",p:0.6581,o:0.000,g:200,k:"ref"},
+    {l:"baseline_director",p:0,o:0.880,g:200,k:"base"},
+    {l:"candidate_01 kappa0",p:0,o:0.825,g:200,k:"c"},
+    {l:"candidate_04 budget12",p:0.0064,o:0.740,g:50,k:"c"},
+    {l:"candidate_05 budget16",p:0.0005,o:0.580,g:50,k:"c"},
+    {l:"candidate_06 budget20",p:0,o:0.540,g:50,k:"c"},
+    {l:"candidate_07 weakgain",p:0.0025,o:0.740,g:50,k:"c"},
+    {l:"candidate_08 weakgain b10",p:0.0004,o:0.720,g:50,k:"c"},
+    {l:"candidate_09 shortpunish",p:0.0081,o:0.880,g:50,k:"c"},
+    {l:"candidate_10 tau80",p:0.0464,o:0.860,g:100,k:"c"},
+    {l:"candidate_11 raremercy",p:0.0246,o:0.840,g:100,k:"c"},
+    {l:"candidate_12 bothrarer",p:0.0464,o:0.860,g:100,k:"c"},
+    {l:"candidate_13 tau90",p:0.0577,o:0.860,g:100,k:"c"},
+    {l:"candidate_14 tau95",p:0.1403,o:0.850,g:100,k:"c"},
+    {l:"candidate_17 mercy06 b6",p:0.5607,o:0.910,g:100,k:"c"},
+    {l:"candidate_19 mercy005 b5",p:0.8283,o:0.930,g:100,k:"c"},
+    {l:"candidate_20 mercy0 b3",p:0.8495,o:0.960,g:100,k:"c"},
+    {l:"candidate_21 weakpunish",p:0,o:0.210,g:100,k:"c"},
+    {l:"candidate_22 weakpunish b4",p:0.0003,o:0.360,g:100,k:"c"},
+    {l:"candidate_23 hightemp",p:0,o:0.440,g:100,k:"c"},
+    {l:"candidate_24 nospine",p:0.2793,o:0.800,g:100,k:"best"},
+    {l:"candidate_24 nospine（200戦確認）",p:0.0109,o:0.790,g:200,k:"c"},
+    {l:"candidate_25 shortmoves",p:0.0333,o:0.800,g:100,k:"c"},
+    {l:"candidate_26 budget10",p:0.0030,o:0.800,g:100,k:"c"},
+    {l:"candidate_27 budget6",p:0.6873,o:0.870,g:100,k:"c"},
+    {l:"candidate_28 budget1000",p:0,o:0.000,g:100,k:"c"},
+    {l:"candidate_29 budget30",p:0,o:0.410,g:100,k:"c"},
+    {l:"candidate_30 budget60",p:0,o:0.060,g:100,k:"c"},
+    {l:"candidate_31 weakgain b8",p:0,o:0.000,g:100,k:"c"},
+    {l:"candidate_32 strongerpunish",p:0.0015,o:0.870,g:100,k:"c"},
+    {l:"candidate_33 longerpunish",p:0.0275,o:0.740,g:100,k:"c"},
+    {l:"candidate_34 budget15",p:0,o:0.750,g:100,k:"c"},
+    {l:"candidate_35 kappabase0.3",p:0,o:0.830,g:100,k:"c"},
+    {l:"candidate_36 thetaLow/window",p:0.2793,o:0.800,g:100,k:"c"}
+  ];
+  function c1(){
+    var s=document.getElementById("c1");if(!s)return;
+    var W=780,H=480,L=74,R=26,T=26,B=62;
+    var pw=W-L-R,ph=H-T-B;
+    var FLOOR=1e-4, lo=Math.log10(FLOOR)-0.32, hi=0.08;
+    var X=function(v){return L+v*pw;};
+    var Y=function(p){var q=(p<=0||p<FLOOR)?FLOOR:p;return T+(hi-Math.log10(q))/(hi-lo)*ph;};
+
+    el("rect",{x:X(0),y:T,width:X(0.05)-X(0),height:Y(0.05)-T,fill:"var(--teal-wash)"},s);
+    el("rect",{x:X(0),y:T,width:X(0.05)-X(0),height:Y(0.05)-T,fill:"none",
+      stroke:"var(--s-teal)","stroke-width":1.5,"stroke-dasharray":"4 3"},s);
+    txt(s,X(0.05)+9,T+15,"両ゲート合格",{fill:"var(--s-teal)",size:11.5,weight:700});
+    txt(s,X(0.05)+9,T+31,"予算超過率 < 5% かつ p > 0.05",{fill:"var(--s-teal)",size:10.5,mono:1});
+
+    [1,0.1,0.05,0.01,0.001,1e-4].forEach(function(p){
+      var y=Y(p),isGate=(p===0.05);
+      el("line",{x1:L,y1:y,x2:L+pw,y2:y,stroke:isGate?"var(--s-red)":"var(--rule)",
+        "stroke-width":isGate?1.2:1,"stroke-dasharray":isGate?"5 4":null},s);
+      txt(s,L-10,y+4,p===1e-4?"≤.0001":(p===0.05?"0.05":String(p)),
+        {anchor:"end",size:10.5,mono:1,fill:isGate?"var(--s-red)":"var(--ink-3)",weight:isGate?600:400});
+    });
+    [0,0.2,0.4,0.6,0.8,1].forEach(function(v){
+      var x=X(v);
+      el("line",{x1:x,y1:T+ph,x2:x,y2:T+ph+5,stroke:"var(--rule-2)","stroke-width":1},s);
+      txt(s,x,T+ph+21,Math.round(v*100)+"%",{anchor:"middle",size:10.5,mono:1});
+    });
+    el("line",{x1:L,y1:T+ph,x2:L+pw,y2:T+ph,stroke:"var(--rule-2)","stroke-width":1},s);
+    txt(s,L+pw/2,T+ph+46,"予算超過率（低いほど良い →）",{anchor:"middle",size:12,fill:"var(--ink-2)",weight:500});
+    txt(s,-(T+ph/2),16,"露見検定 p 値（高いほど良い →）",
+      {anchor:"middle",size:12,fill:"var(--ink-2)",weight:500}).setAttribute("transform","rotate(-90)");
+
+    var COL={ref:"var(--s-teal)",base:"var(--s-gold)",c:"var(--s-blue)",best:"var(--s-blue)"};
+    CAND.forEach(function(d){
+      var x=X(d.o),y=Y(d.p),cl=(d.p<=0||d.p<FLOOR);
+      var node=el("circle",{cx:x,cy:y,r:(d.k==="ref"||d.k==="base")?6.5:5,
+        fill:cl?"none":COL[d.k],stroke:cl?COL[d.k]:"var(--surface)",
+        "stroke-width":cl?2:1.5,opacity:cl?0.85:1},s);
+      bindTip(node,d.l+"\np = "+(d.p<=0?"< 0.0001":d.p.toFixed(4))+
+        "\n予算超過率 = "+(d.o*100).toFixed(1)+"%\n"+d.g+"対局");
+    });
+
+    var fx=X(0),fy=Y(0.6581);
+    el("line",{x1:fx+10,y1:fy+5,x2:fx+78,y2:fy+40,stroke:"var(--s-teal)","stroke-width":1.2},s);
+    txt(s,fx+84,fy+37,"公平モードだけが枠内",{fill:"var(--s-teal)",size:11.5,weight:700});
+    txt(s,fx+84,fy+52,"＝湧きを一切いじらない",{fill:"var(--s-teal)",size:10.5});
+
+    var bx=X(0.800),by=Y(0.2793);
+    el("circle",{cx:bx,cy:by,r:10,fill:"none",stroke:"var(--s-blue)","stroke-width":1.4,opacity:.6},s);
+    el("line",{x1:bx-11,y1:by,x2:bx-64,y2:by,stroke:"var(--s-blue)","stroke-width":1.2},s);
+    txt(s,bx-69,by-3,"最良候補",{anchor:"end",fill:"var(--s-blue)",size:11.5,weight:700});
+    txt(s,bx-69,by+12,"candidate_24",{anchor:"end",fill:"var(--s-blue)",size:10.5,mono:1});
+
+    var zy=Y(1e-4);
+    txt(s,X(0.032),zy-34,"budget を極端に大きくすると",{fill:"var(--ink-3)",size:10.5});
+    txt(s,X(0.032),zy-20,"超過は消えるが完全に露見する",{fill:"var(--ink-3)",size:10.5});
+  }
+
+  /* ============ C2 : budget sweep ============ */
+  var SWEEP=[
+    {b:6,chi2:2.26,ov:0.87},{b:8,chi2:5.08,ov:0.80},{b:10,chi2:16.01,ov:0.80},
+    {b:15,chi2:61.92,ov:0.75},{b:30,chi2:169.50,ov:0.41},{b:60,chi2:901.45,ov:0.06},
+    {b:1000,chi2:4849.33,ov:0.00}
+  ];
+  function c2(){
+    var s=document.getElementById("c2");if(!s)return;
+    var W=780,L=78,R=118,T=30,GAP=54,PH=180;
+    var pw=W-L-R;
+    var blo=Math.log10(5.2),bhi=Math.log10(1400);
+    var X=function(b){return L+(Math.log10(b)-blo)/(bhi-blo)*pw;};
+
+    var clo=Math.log10(1.4),chi=Math.log10(7000);
+    var YA=function(v){return T+(chi-Math.log10(v))/(chi-clo)*PH;};
+    txt(s,L,T-11,"露見検定の chi2 統計量（対数軸・低いほど良い）",{size:12,fill:"var(--ink-2)",weight:700});
+    el("rect",{x:L,y:YA(9.488),width:pw,height:T+PH-YA(9.488),fill:"var(--teal-wash)"},s);
+    [10,100,1000].forEach(function(v){
+      var y=YA(v);
+      el("line",{x1:L,y1:y,x2:L+pw,y2:y,stroke:"var(--rule)","stroke-width":1},s);
+      txt(s,L-10,y+4,String(v),{anchor:"end",size:10.5,mono:1});
+    });
+    var ya=YA(9.488);
+    el("line",{x1:L,y1:ya,x2:L+pw,y2:ya,stroke:"var(--s-teal)","stroke-width":1.4,"stroke-dasharray":"5 4"},s);
+    txt(s,L+pw+10,ya+4,"合格ライン 9.49",{size:10.5,mono:1,fill:"var(--s-teal)",weight:600});
+    var pa="";SWEEP.forEach(function(d,i){pa+=(i?"L":"M")+X(d.b)+" "+YA(d.chi2);});
+    el("path",{d:pa,fill:"none",stroke:"var(--s-red)","stroke-width":2,"stroke-linejoin":"round"},s);
+    SWEEP.forEach(function(d){
+      var n=el("circle",{cx:X(d.b),cy:YA(d.chi2),r:4.5,fill:"var(--s-red)",
+        stroke:"var(--surface)","stroke-width":1.5},s);
+      bindTip(n,"budget = "+d.b+"\nchi2 = "+d.chi2.toFixed(2)+"\n"+(d.chi2<9.488?"露見検定 合格":"露見検定 不合格"));
+    });
+    txt(s,X(6)+16,YA(2.26)+4,"2.26",{size:10.5,mono:1,fill:"var(--s-red)",weight:600});
+    txt(s,X(1000),YA(4849)-12,"4849",{size:10.5,mono:1,fill:"var(--s-red)",weight:600,anchor:"middle"});
+
+    var T2=T+PH+GAP;
+    var YB=function(v){return T2+(1-v)*PH;};
+    txt(s,L,T2-11,"予算超過率（低いほど良い）",{size:12,fill:"var(--ink-2)",weight:700});
+    el("rect",{x:L,y:YB(0.05),width:pw,height:YB(0)-YB(0.05),fill:"var(--teal-wash)"},s);
+    [0,0.25,0.5,0.75,1].forEach(function(v){
+      var y=YB(v);
+      el("line",{x1:L,y1:y,x2:L+pw,y2:y,stroke:"var(--rule)","stroke-width":1},s);
+      txt(s,L-10,y+4,Math.round(v*100)+"%",{anchor:"end",size:10.5,mono:1});
+    });
+    var yb=YB(0.05);
+    el("line",{x1:L,y1:yb,x2:L+pw,y2:yb,stroke:"var(--s-teal)","stroke-width":1.4,"stroke-dasharray":"5 4"},s);
+    txt(s,L+pw+10,yb+4,"合格ライン 5%",{size:10.5,mono:1,fill:"var(--s-teal)",weight:600});
+    var pb="";SWEEP.forEach(function(d,i){pb+=(i?"L":"M")+X(d.b)+" "+YB(d.ov);});
+    el("path",{d:pb,fill:"none",stroke:"var(--s-blue)","stroke-width":2,"stroke-linejoin":"round"},s);
+    SWEEP.forEach(function(d){
+      var n=el("circle",{cx:X(d.b),cy:YB(d.ov),r:4.5,fill:"var(--s-blue)",
+        stroke:"var(--surface)","stroke-width":1.5},s);
+      bindTip(n,"budget = "+d.b+"\n予算超過率 = "+(d.ov*100).toFixed(0)+"%\n"+(d.ov<0.05?"予算ゲート 合格":"予算ゲート 不合格"));
+    });
+
+    var ax=T2+PH;
+    el("line",{x1:L,y1:ax,x2:L+pw,y2:ax,stroke:"var(--rule-2)","stroke-width":1},s);
+    SWEEP.forEach(function(d){
+      var x=X(d.b);
+      el("line",{x1:x,y1:ax,x2:x,y2:ax+5,stroke:"var(--rule-2)","stroke-width":1},s);
+      txt(s,x,ax+21,String(d.b),{anchor:"middle",size:10.5,mono:1});
+    });
+    txt(s,L+pw/2,ax+45,"budget（悪意予算・nats、対数軸）",{anchor:"middle",size:12,fill:"var(--ink-2)",weight:500});
+
+    var x8=X(8),x60=X(60);
+    el("rect",{x:x8-15,y:T,width:30,height:PH,fill:"var(--s-red)",opacity:.055},s);
+    el("rect",{x:x8-15,y:T2,width:30,height:PH,fill:"var(--s-red)",opacity:.055},s);
+    el("rect",{x:x60-15,y:T,width:30,height:PH,fill:"var(--s-blue)",opacity:.055},s);
+    el("rect",{x:x60-15,y:T2,width:30,height:PH,fill:"var(--s-blue)",opacity:.055},s);
+  }
+
+  /* ============ C3 : who got punished ============ */
+  function c3(){
+    var s=document.getElementById("c3");if(!s)return;
+    var W=780,L=74,R=26,pw=W-L-R;
+
+    var by=44,bh=46;
+    txt(s,L,by-14,"悪手と判定された 7,389 手の内訳",{size:12,fill:"var(--ink-2)",weight:700});
+    var w1=pw*0.753,w2=pw*0.247;
+    var r1=el("rect",{x:L,y:by,width:w1-1,height:bh,fill:"var(--s-red)",rx:2},s);
+    bindTip(r1,"ボット自身の最善手\n5,565 手（75.3%）\n＝誤爆");
+    var r2=el("rect",{x:L+w1+1,y:by,width:w2-1,height:bh,fill:"var(--s-gold)",rx:2},s);
+    bindTip(r2,"εノイズ由来の2番手\n1,824 手（24.7%）\n＝本来の対象");
+    txt(s,L+14,by+21,"ボット自身の最善手",{fill:"var(--surface)",size:12.5,weight:700});
+    txt(s,L+14,by+37,"5,565手 ・ 75.3%",{fill:"var(--surface)",size:11,mono:1});
+    txt(s,L+w1+13,by+21,"εノイズ",{fill:"var(--surface)",size:12,weight:700});
+    txt(s,L+w1+13,by+37,"1,824手",{fill:"var(--surface)",size:11,mono:1});
+
+    var ay=190,alo=0,ahi=5;
+    var X=function(v){return L+(v-alo)/(ahi-alo)*pw;};
+    txt(s,L,ay-80,"悪手量 b の平均値と、懲罰しきい値の位置",{size:12,fill:"var(--ink-2)",weight:700});
+    el("line",{x1:L,y1:ay,x2:L+pw,y2:ay,stroke:"var(--rule-2)","stroke-width":1},s);
+    for(var v=0;v<=5;v++){
+      el("line",{x1:X(v),y1:ay,x2:X(v),y2:ay+5,stroke:"var(--rule-2)","stroke-width":1},s);
+      txt(s,X(v),ay+20,String(v),{anchor:"middle",size:10.5,mono:1});
+    }
+
+    var tx=X(0.55);
+    el("line",{x1:tx,y1:ay-50,x2:tx,y2:ay+7,stroke:"var(--ink)","stroke-width":1.6,"stroke-dasharray":"4 3"},s);
+    txt(s,tx,ay-56,"tau = 0.55（懲罰しきい値）",{anchor:"middle",size:11,fill:"var(--ink)",weight:700});
+    el("rect",{x:tx,y:ay-38,width:L+pw-tx,height:38,fill:"var(--red-wash)"},s);
+    txt(s,L+pw-6,ay-24,"この右が懲罰される",{anchor:"end",size:10.5,fill:"var(--s-red)",weight:600});
+
+    function mean(v,label,sub,color,dy){
+      var x=X(v);
+      var n=el("circle",{cx:x,cy:ay,r:7,fill:color,stroke:"var(--surface)","stroke-width":2},s);
+      bindTip(n,label+"\n平均 b = "+v.toFixed(4));
+      el("line",{x1:x,y1:ay+7,x2:x,y2:ay+dy,stroke:color,"stroke-width":1.2},s);
+      txt(s,x,ay+dy+16,label,{anchor:"middle",size:11.5,fill:color,weight:700});
+      txt(s,x,ay+dy+31,sub,{anchor:"middle",size:10.5,fill:color,mono:1});
+    }
+    mean(0.7432,"本人最善手の平均","b = 0.743  n=28,784","var(--s-red)",34);
+    mean(4.2581,"εノイズの平均","b = 4.258  n=3,217","var(--s-gold)",34);
+  }
+
+  /* ============ C4 : ROC ============ */
+  var ROC=[
+    {t:0.00,f:1.000,r:1.000},{t:0.25,f:0.243,r:0.643},{t:0.50,f:0.200,r:0.579},
+    {t:0.75,f:0.169,r:0.528},{t:1.00,f:0.145,r:0.485},{t:1.50,f:0.111,r:0.411},
+    {t:2.00,f:0.091,r:0.365},{t:3.00,f:0.065,r:0.303},{t:4.00,f:0.049,r:0.253}
+  ];
+  function c4(){
+    var s=document.getElementById("c4");if(!s)return;
+    var L=78,R=250,T=26,B=62,ph=400-T-B;
+    var pw=780-L-R;
+    var X=function(v){return L+v*pw;},Y=function(v){return T+(1-v)*ph;};
+
+    [0,0.25,0.5,0.75,1].forEach(function(v){
+      el("line",{x1:L,y1:Y(v),x2:L+pw,y2:Y(v),stroke:"var(--rule)","stroke-width":1},s);
+      txt(s,L-10,Y(v)+4,Math.round(v*100)+"%",{anchor:"end",size:10.5,mono:1});
+      el("line",{x1:X(v),y1:T+ph,x2:X(v),y2:T+ph+5,stroke:"var(--rule-2)","stroke-width":1},s);
+      txt(s,X(v),T+ph+21,Math.round(v*100)+"%",{anchor:"middle",size:10.5,mono:1});
+    });
+    el("line",{x1:L,y1:T+ph,x2:L+pw,y2:T+ph,stroke:"var(--rule-2)","stroke-width":1},s);
+    el("line",{x1:X(0),y1:Y(0),x2:X(1),y2:Y(1),stroke:"var(--ink-3)","stroke-width":1.4,"stroke-dasharray":"5 4"},s);
+    txt(s,X(0.62),Y(0.55),"まったく判別できない水準",{size:10.5,fill:"var(--ink-3)"})
+      .setAttribute("transform","rotate(-31 "+X(0.62)+" "+Y(0.55)+")");
+
+    var pts=ROC.slice().concat([{t:99,f:0,r:0}]).sort(function(a,b){return a.f-b.f;});
+    var area="M "+X(0)+" "+Y(0);
+    pts.forEach(function(d){area+=" L "+X(d.f)+" "+Y(d.r);});
+    area+=" L "+X(1)+" "+Y(0)+" Z";
+    el("path",{d:area,fill:"var(--s-blue)",opacity:.10},s);
+    var line="";pts.forEach(function(d,i){line+=(i?" L ":"M ")+X(d.f)+" "+Y(d.r);});
+    el("path",{d:line,fill:"none",stroke:"var(--s-blue)","stroke-width":2,"stroke-linejoin":"round"},s);
+
+    ROC.forEach(function(d){
+      if(d.t===0)return;
+      var isOp=(d.t===0.50);
+      var n=el("circle",{cx:X(d.f),cy:Y(d.r),r:isOp?7:4.5,
+        fill:isOp?"var(--s-red)":"var(--s-blue)",stroke:"var(--surface)","stroke-width":1.8},s);
+      bindTip(n,"しきい値 tau = "+d.t.toFixed(2)+"\n検出率 "+(d.r*100).toFixed(1)+
+        "%\n誤爆率 "+(d.f*100).toFixed(1)+"%");
+    });
+
+    txt(s,L+pw/2,T+ph+46,"誤爆率 — 本人最善手を罰した割合",{anchor:"middle",size:12,fill:"var(--ink-2)",weight:500});
+    txt(s,-(T+ph/2),16,"検出率 — 本当の悪手を捕捉した割合",
+      {anchor:"middle",size:12,fill:"var(--ink-2)",weight:500}).setAttribute("transform","rotate(-90)");
+
+    var sx=L+pw+26,sy=T+16;
+    txt(s,sx,sy,"AUC = 0.721",{size:19,fill:"var(--s-blue)",weight:700,mono:1});
+    txt(s,sx,sy+20,"0.5 = 偶然  /  1.0 = 完全",{size:10.5,fill:"var(--ink-3)"});
+    el("line",{x1:sx,y1:sy+36,x2:sx+150,y2:sy+36,stroke:"var(--rule-2)","stroke-width":1},s);
+    txt(s,sx,sy+58,"既定 tau = 0.55 の近傍",{size:11.5,fill:"var(--s-red)",weight:700});
+    txt(s,sx,sy+78,"検出率  57.9%",{size:11,fill:"var(--ink-2)",mono:1});
+    txt(s,sx,sy+95,"誤爆率  20.0%",{size:11,fill:"var(--ink-2)",mono:1});
+    txt(s,sx,sy+123,"母数が約9倍違うため",{size:11,fill:"var(--ink-2)"});
+    txt(s,sx,sy+140,"誤爆20% × 28,784 が",{size:11,fill:"var(--ink-2)"});
+    txt(s,sx,sy+157,"検出58% × 3,217 を",{size:11,fill:"var(--ink-2)"});
+    txt(s,sx,sy+174,"上回ってしまう。",{size:11,fill:"var(--ink-2)"});
+    txt(s,sx,sy+199,"→ 発火の 75.3% が誤爆",{size:11.5,fill:"var(--s-red)",weight:700});
+  }
+
+  /* ============ C5 : horizon ============ */
+  var HZ=[
+    {h:5,d:10.56,se:9.10,t:1.16},{h:10,d:26.18,se:19.89,t:1.32},
+    {h:20,d:45.62,se:20.52,t:2.22},{h:40,d:71.04,se:24.05,t:2.95},
+    {h:60,d:77.96,se:33.05,t:2.36}
+  ];
+  function c5(){
+    var s=document.getElementById("c5");if(!s)return;
+    var L=78,R=40,T=42,B=76,ph=360-T-B;
+    var pw=780-L-R;
+    var lo=-30,hi=150;
+    var Y=function(v){return T+(hi-v)/(hi-lo)*ph;};
+    var bw=pw/HZ.length;
+
+    [0,50,100,150].forEach(function(v){
+      el("line",{x1:L,y1:Y(v),x2:L+pw,y2:Y(v),stroke:v===0?"var(--rule-2)":"var(--rule)",
+        "stroke-width":v===0?1.4:1},s);
+      txt(s,L-10,Y(v)+4,(v>0?"+":"")+v,{anchor:"end",size:10.5,mono:1});
+    });
+    txt(s,L,T-18,"Δスコア＝（実際に指した手）−（判定者が最善とした手）",{size:12,fill:"var(--ink-2)",weight:700});
+
+    HZ.forEach(function(d,i){
+      var cx=L+bw*i+bw/2, w=Math.min(64,bw*0.5);
+      var y0=Y(0),y1=Y(d.d);
+      var sig=d.t>1.96;
+      var r=el("rect",{x:cx-w/2,y:Math.min(y0,y1),width:w,height:Math.abs(y1-y0),
+        fill:sig?"var(--s-teal)":"var(--s-blue)",opacity:sig?1:.42,rx:3},s);
+      bindTip(r,"horizon = "+d.h+"手先\nΔスコア = +"+d.d.toFixed(1)+
+        "\n95%CI ±"+(1.96*d.se).toFixed(1)+"\nt = "+d.t.toFixed(2)+(sig?"（有意）":"（有意でない）"));
+      var ciT=Y(d.d+1.96*d.se), ciB=Y(d.d-1.96*d.se);
+      el("line",{x1:cx,y1:ciT,x2:cx,y2:ciB,stroke:"var(--ink-2)","stroke-width":1.4},s);
+      el("line",{x1:cx-8,y1:ciT,x2:cx+8,y2:ciT,stroke:"var(--ink-2)","stroke-width":1.4},s);
+      el("line",{x1:cx-8,y1:ciB,x2:cx+8,y2:ciB,stroke:"var(--ink-2)","stroke-width":1.4},s);
+      txt(s,cx,ciT-10,"+"+d.d.toFixed(1),{anchor:"middle",size:12,mono:1,weight:600,
+        fill:sig?"var(--s-teal)":"var(--ink-2)"});
+      txt(s,cx,Y(0)+22,d.h+"手先",{anchor:"middle",size:11.5,weight:600,fill:"var(--ink-2)"});
+      txt(s,cx,Y(0)+38,"t="+d.t.toFixed(2),{anchor:"middle",size:10.5,mono:1,
+        fill:sig?"var(--s-teal)":"var(--ink-3)",weight:sig?600:400});
+      if(sig)txt(s,cx,Y(0)+54,"有意",{anchor:"middle",size:10,fill:"var(--s-teal)",weight:700});
+    });
+    txt(s,L+pw/2,T+ph+66,"どこまで先を見て比較したか（共通乱数、各200件）",
+      {anchor:"middle",size:12,fill:"var(--ink-2)",weight:500});
+  }
+
+  function boot(){c1();c2();c3();c4();c5();}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);
+  else boot();
+})();
+</script>
